@@ -11,7 +11,7 @@
 
   // <a data-to="github" data-path="/issues">: hidden until links.js knows the address, or greyed out when it has data-soon
   document.querySelectorAll('[data-to]').forEach(a => {
-    const at = LINKS[a.dataset.to]; if (at) { a.href = at + (a.dataset.path || ''); a.target = '_blank'; a.rel = 'noopener'; }
+    const at = LINKS[a.dataset.to]; if (at) { a.hidden = false; a.href = at + (a.dataset.path || ''); a.target = '_blank'; a.rel = 'noopener'; }
     else if (a.dataset.soon) { a.setAttribute('aria-disabled', 'true'); (a.querySelector('.go') || a).textContent = a.dataset.soon; } else a.hidden = true;
   });
   document.querySelectorAll('[data-if]').forEach(e => { e.hidden = !LINKS[e.dataset.if.replace('!', '')] !== e.dataset.if.startsWith('!'); });
