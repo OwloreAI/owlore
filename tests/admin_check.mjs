@@ -16,7 +16,7 @@ const go = (env, path, init = {}) => onRequest({ request: new Request('http://x'
 const links = async env => new Function(`${await (await go(env, '/links.js')).text()}\nreturn LINKS;`)(), ok = { token: ANN, ticker: 'OWLORE', treasury: [SAFE] }, env = { OWLORE: kv(), ADMIN_PASSWORD: PW };
 assert.equal((await links(env)).token, ''); for (const pw of ['', 'wrong', PW + 'x']) assert.equal((await put(env, ok, pw)).status, 401); assert.equal(env.OWLORE.m.size, 0);
 for (const bad of ['{', { ...ok, token: "0x';alert(1)//" }, { ...ok, ticker: '<b>' }, { ...ok, treasury: ['0x1'] }, { ...ok, treasury: Array(6).fill(SAFE) }, {}]) assert.equal((await put(env, bad, PW)).status, 400);
-assert.equal((await put(env, { ...ok, x: 'https://evil' }, PW)).status, 200); const l = await links(env); assert.deepEqual([l.token, l.ticker, l.treasury, l.x], [ANN, 'OWLORE', [SAFE], '']);
+assert.equal((await put(env, { ...ok, x: 'https://evil' }, PW)).status, 200); const l = await links(env); assert.deepEqual([l.token, l.ticker, l.treasury, l.x], [ANN, 'OWLORE', [SAFE], (await links({})).x]);
 await env.OWLORE.put('token', '{"token":"javascript:1"}'); assert.equal((await links(env)).token, ''); // even a broken store cannot reach the visitors
 for (const e of [{}, { OWLORE: kv() }, { OWLORE: kv(), ADMIN_PASSWORD: 'short' }, { OWLORE: kv(), ADMIN_PASSWORD: '' }]) { assert.equal((await put(e, ok, e.ADMIN_PASSWORD ?? '')).status, 501); assert.deepEqual(await (await go(e, '/api/token')).json(), { ready: false }); }
 const basic = (u, p) => ({ headers: { authorization: 'Basic ' + btoa(`${u}:${p}`) } }), full = { OWLORE: kv(), ADMIN_PASSWORD: PW };
