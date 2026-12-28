@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the Owlore window may do",
+  "windows": ["main", "nali", "studio"],
+  "permissions": ["core:default", "core:window:allow-start-dragging", "dialog:default"]
+}

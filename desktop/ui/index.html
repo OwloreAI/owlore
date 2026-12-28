@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owlore</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="logo"><img src="icon.png" alt="">Owlore</div>
+    <nav class="steps" aria-label="Steps">
+      <button class="step" data-v="model" aria-current="true"><span class="n">01</span><span>Model</span><span class="d"></span></button>
+      <button class="step" data-v="teach" aria-current="false"><span class="n">02</span><span>Teach</span><span class="d"></span></button>
+      <button class="step" data-v="chat" aria-current="false"><span class="n">03</span><span>Chat</span><span class="d"></span></button>
+      <button class="step" data-v="export" aria-current="false"><span class="n">04</span><span>Export</span><span class="d"></span></button>
+      <button class="step solo" data-v="tokens" aria-current="false"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1z" fill="currentColor"/><path d="M8 8h5v5H8z" fill="var(--hot)"/></svg><span>Check a token</span><span class="d"></span></button>
+      <button class="step solo two" data-v="deck" aria-current="false"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1 3l6-2 1.6 10.4L3 13z" fill="currentColor" opacity=".55"/><path d="M6.5 1.5l6.5 1-1.6 10.5-6-1z" fill="var(--hot)"/></svg><span>Train your eye</span><span class="d"></span></button>
+      <button class="step solo two" data-v="studio" aria-current="false"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 .8v12.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="7" r="4" fill="none" stroke="var(--hot)" stroke-width="2"/></svg><span>Make it in 3D</span><span class="d"></span></button>
+    </nav>
+    <div class="compute">
+      <label>Compute</label>
+      <div class="seg" id="dev" role="group" aria-label="Device"><button data-d="auto" aria-pressed="true">Auto</button><button data-d="gpu" aria-pressed="false">GPU</button><button data-d="cpu" aria-pressed="false">CPU</button></div>
+      <label>GPU weights</label>
+      <div class="seg" id="wfmt" role="group" aria-label="GPU weight format"><button data-w="auto" aria-pressed="true">Auto</button><button data-w="f16" aria-pressed="false">16</button><button data-w="q8" aria-pressed="false">8</button><button data-w="q4" aria-pressed="false">4</button></div>
+      <div class="hw" id="hw">Looking for a GPU…</div>
+      <button type="button" class="btn ghost" id="pcOpen">Can my PC train AI?</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1 MODEL -->
+    <section class="view on" id="v-model">
+      <div class="meet" id="meet" hidden><svg id="meetSvg" viewBox="0 0 16 18" width="112" height="126" aria-hidden="true"></svg><div>
+        <h2 id="meetH">This is Nali. He can sleep in the corner of your screen.</h2>
+        <p id="meetP">Copy the contract of a token on Ink, anywhere on your computer. He wakes up and shows you the wallets behind it.</p>
+        <div class="row"><button class="btn hot" id="meetYes">Put him there</button><button class="btn ghost" id="meetNo">Not now</button></div>
+        <small id="meetS">He looks for contracts in what you copy, and only the contract leaves this computer, for the public node of the chain.</small></div></div>
+      <div class="head"><div><h1>Choose a model</h1><p>Any Llama, Mistral, Qwen2, Qwen3, Gemma 3 or SmolLM2 model from Hugging Face (safetensors). Everything stays on this computer.</p></div></div>
+      <div class="cols w">
+        <div>
+          <div class="card">
+            <h2>On this computer</h2>
+            <div class="mlist" id="mlist"></div>
+            <button class="btn ghost" id="openDir">Open a model folder…</button>
+          </div>
+          <div class="card" id="mineCard" hidden>
+            <h2>Trained by you</h2>
+            <div class="mlist" id="mine" style="margin:0"></div>
+          </div>
+          <div class="card">
+            <h2>Download from Hugging Face</h2>
+            <div class="row"><input class="field mono" id="repo" placeholder="organisation/model" spellcheck="false" aria-label="Hugging Face model id"><button class="btn" id="dl">Download</button></div>
+            <div class="sugg" id="sugg"></div>
+            <div class="bar" id="dlbar" hidden><i></i></div>
+            <p class="msg" id="dlmsg"></p>
+          </div>
+        </div>
+        <div class="card" id="minfo"><p class="empty">No model open yet. The built-in demo opens in under a second.</p></div>
+      </div>
+    </section>
+
+    <!-- 2 TEACH -->
+    <section class="view" id="v-teach">
+      <div class="head"><div><h1>Teach it your way</h1><p>Give it your notes, posts, playbooks or chats. Owlore trains a small adapter on top of the model; the model itself never changes.</p></div></div>
+      <div class="cols">
+        <div>
+          <div class="card">
+            <div class="drop" id="drop"><div><b>Drop files or a folder here</b><span class="mid">.txt or .md, your X archive (.zip), or .jsonl with conversations (messages) or prompt and completion</span><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="addFiles">Add files…</button></div></div></div>
+            <textarea id="paste" placeholder="…or paste text here" style="margin-top:12px" aria-label="Text to learn from"></textarea>
+            <div class="row" style="margin-top:8px;justify-content:space-between"><button class="btn ghost" id="addText">Add this text</button><button class="btn ghost" id="clearData">Clear all</button></div>
+            <ul class="srcs" id="srcs"></ul>
+            <p class="msg" id="dstat"></p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h2>Training</h2>
+            <div class="seg" id="effort" role="group" aria-label="Effort"><button data-s="150" aria-pressed="false">Quick</button><button data-s="400" aria-pressed="true">Standard</button><button data-s="1200" aria-pressed="false">Deep</button></div>
+            <details><summary>Advanced</summary>
+              <div class="opts">
+                <label>Steps<input id="oSteps" type="number" min="1" value="400"></label>
+                <label>Adapter rank<select id="oRank"><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label>
+                <label>Learning rate<input id="oLr" class="mono" value="auto"></label>
+                <label>Context (tokens)<select id="oSeq"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label>
+                <label>Batch<select id="oBatch"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+              </div>
+            </details>
+            <label class="goon" id="goOn" hidden><input type="checkbox" id="goOnBox"> <span>Go on from <b id="goOnName"></b> and keep what it already learned</span></label>
+            <div class="row" style="margin-top:14px"><button class="btn hot" id="trainBtn">Start training</button><button class="btn ghost" id="stopBtn" hidden>Stop</button><span class="mid" id="tdev" style="font-size:13px"></span></div>
+            <div class="kpis">
+              <div><b id="kStep">–</b><span>step</span></div>
+              <div><b id="kBase">–</b><span>held-out loss, before</span></div>
+              <div><b id="kBest" style="color:var(--hot)">–</b><span>held-out loss, now</span></div>
+              <div><b id="kSpeed">–</b><span>tokens / s</span></div>
+            </div>
+            <canvas id="chart" aria-label="Loss during training"></canvas>
+            <div class="legend"><span><i style="background:var(--mid)"></i>training loss</span><span><i style="background:var(--hot)"></i><span id="lgVal">held-out loss (text it never trains on)</span></span></div>
+            <p class="msg" id="tmsg"></p>
+            <button class="btn" id="afterTrain" style="margin-top:12px" hidden>Talk to it</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CHAT -->
+    <section class="view chat" id="v-chat">
+      <aside class="side">
+        <button class="btn ghost" id="newChat">New chat</button>
+        <div class="threads" id="threads"></div>
+      </aside>
+      <div class="room">
+        <header class="top">
+          <button type="button" class="who" id="who" aria-haspopup="true" aria-expanded="false"><b id="whoName">Choose a model</b><small id="whoSub">none open yet</small></button>
+          <div class="seg" id="sideSeg" role="group" aria-label="Which version answers" hidden><button type="button" data-s="mine" aria-pressed="true">Yours</button><button type="button" data-s="base" aria-pressed="false">Before training</button></div>
+          <span class="gap"></span>
+          <button type="button" class="btn ghost sm" id="toCompare" hidden>Side by side</button>
+          <button type="button" class="btn ghost sm" id="setBtn">Settings</button>
+          <div class="pop" id="whoPop" hidden></div>
+          <div class="pop set" id="setPop" hidden>
+            <label>System prompt<textarea id="cSys" placeholder="Who it is and how it should answer (optional)"></textarea></label>
+            <label>Temperature <span class="num" id="cTempV">0.70</span><input type="range" id="cTemp" min="0" max="150" value="70"></label>
+            <label>Longest answer <span class="num"><span id="cMaxV">512</span> tokens</span><input type="range" id="cMax" min="64" max="4096" step="64" value="512"></label>
+          </div>
+        </header>
+        <p class="note" id="plainNote" hidden>This model only continues text: it was never taught to hold a conversation. For a real chat, open an Instruct model.</p>
+        <div class="thread" id="thread"></div>
+        <div class="foot">
+          <div class="lessonbar" id="lessonBar" hidden><i id="lessonFill"></i><span id="lessonText"></span><canvas class="moved" id="lessonMoved" width="120" height="28" hidden title="How far the lesson moved each matrix: a column per layer, a row per matrix"></canvas><button type="button" class="btn sm hot" id="lessonGo">Teach it</button><button type="button" class="btn sm ghost" id="lessonStop" hidden>Stop</button><button type="button" class="btn sm" id="lessonAsk" hidden>Ask it again</button></div>
+          <form class="ask" id="ask"><textarea id="say" rows="1" placeholder="Write a message" aria-label="Your message"></textarea><button class="btn hot" id="sendBtn">Send</button><button type="button" class="btn ghost" id="haltBtn" hidden>Stop</button></form>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE AND AFTER -->
+    <section class="view" id="v-talk">
+      <div class="head"><div><h1>Side by side</h1><p>Same prompt, before and after. The left side is the base model, the right side is yours.</p></div><button class="btn ghost" id="toChat">Back to the chat</button></div>
+      <div class="card">
+        <div class="row" id="modeRow" hidden style="margin-bottom:10px;justify-content:space-between"><div class="seg" id="mode" role="group" aria-label="Mode" style="width:260px"><button data-m="chat" aria-pressed="true">Chat</button><button data-m="text" aria-pressed="false">Continue text</button></div><input class="field" id="system" placeholder="System prompt (optional)" aria-label="System prompt" style="max-width:520px"></div>
+        <textarea id="prompt" style="min-height:80px" aria-label="Prompt">Once upon a time</textarea>
+        <div class="row" style="margin-top:10px;justify-content:space-between">
+          <div class="ctl"><label>Length <input type="range" id="gLen" min="20" max="400" value="120"> <span class="num" id="gLenV">120</span></label><label>Temperature <input type="range" id="gTemp" min="0" max="150" value="80"> <span class="num" id="gTempV">0.80</span></label></div>
+          <div class="row"><button class="btn ghost" id="cardBtn" hidden>Save share card…</button><button class="btn ghost" id="genStop" hidden>Stop</button><button class="btn" id="genBtn">Write</button></div>
+        </div>
+      </div>
+      <div class="talk">
+        <div class="card out"><h2>Base model <span class="mid num" id="gBaseT"></span></h2><div class="txt mid" id="gBase">Press Write.</div></div>
+        <div class="card out yours"><h2>Your model <span class="num" id="gYoursT" style="color:var(--hot)"></span></h2><div class="txt mid" id="gYours">Train in step 2, then press Write.</div></div>
+      </div>
+    </section>
+
+    <!-- 4 EXPORT -->
+    <section class="view" id="v-export">
+      <div class="head"><div><h1>Take it anywhere</h1><p>Your model leaves Owlore in the formats other tools already run.</p></div></div>
+      <div class="exp">
+        <div class="card"><h2>GGUF file</h2><p>One file for Ollama, LM Studio and llama.cpp, with your adapter merged in. A Modelfile is written next to it.</p><div class="seg" id="xfmt" role="group" aria-label="File size" style="margin-bottom:12px"><button data-q="f16" aria-pressed="false">Full, 16-bit</button><button data-q="q8" aria-pressed="true">Half, 8-bit</button><button data-q="q4" aria-pressed="false">Smallest, 4-bit</button></div><code>ollama create mine -f Modelfile</code><button class="btn" data-x="gguf">Save GGUF…</button></div>
+        <div class="card"><h2>LoRA adapter</h2><p>A few megabytes, in the Hugging Face PEFT format. Loads in Owlore, PEFT, vLLM and llama.cpp on top of the same base model.</p><code>adapter_config.json
+adapter_model.safetensors</code><button class="btn ghost" data-x="adapter">Save adapter…</button></div>
+        <div class="card"><h2>Full model</h2><p>The base with your adapter merged, as a Hugging Face folder in bfloat16. Loads in Transformers like any other model.</p><code>model.safetensors
+config.json · tokenizer.json</code><button class="btn ghost" data-x="merged">Save model folder…</button></div>
+      </div>
+      <p class="msg" id="xmsg"></p>
+    </section>
+    <!-- CHECK A TOKEN -->
+    <section class="view" id="v-tokens">
+      <div class="head"><div><h1>Check a token</h1><p>Paste a contract from Ink. Owlore adds up its transfers from the chain itself, then holds the result against your rules.</p></div></div>
+      <form class="row" id="tkForm"><input class="field mono" id="tkAdr" placeholder="0x…" spellcheck="false" autocomplete="off" aria-label="The token's contract"><button class="btn hot" id="tkGo">Check it</button></form>
+      <p class="msg" id="tkMsg" role="status"></p>
+      <div class="cols tk">
+        <div class="card"><p class="empty" id="tkEmpty">Who holds it, who launched it, where the liquidity is.<br>It takes ten seconds to a minute.</p><div id="tkRep" hidden></div></div>
+        <div>
+          <div class="card"><h2>Your rules</h2><div class="rules" id="tkRules"></div><details><summary>Follow the money further</summary><p class="mid" style="font-size:13px;margin:8px 0">With your own free key from dev.blockscout.com, Owlore also reads which wallet first paid each holder. The key stays on this computer.</p><div class="row"><input class="field mono" id="tkKey" type="password" placeholder="proapi_…" autocomplete="off" aria-label="Blockscout key"><button type="button" class="btn ghost sm" id="tkKeySave">Save</button></div></details><p class="msg" id="tkCalls"></p></div>
+          <div class="card"><h2>Nali on your screen</h2>
+            <label class="sw"><input type="checkbox" id="naCopy"><span><b>Wake up when I copy a contract</b><small>Anywhere on this computer. Anything else you copy is ignored.</small></span></label>
+            <label class="sw"><input type="checkbox" id="naWatch"><span><b>Watch every new launch on Hookit</b><small>He calls you for the ones you would keep.</small></span></label>
+            <p class="msg" id="naSeen" role="status"></p></div>
+          <div class="card"><h2>What he wears</h2><p class="mid">Eight owls, all free.</p><div class="skins" id="skins"></div></div>
+          <div class="card" id="tkSeenCard" hidden><h2>Checked</h2><div class="mlist" id="tkSeen" style="margin:0"></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- TRAIN YOUR EYE -->
+    <section class="view" id="v-deck">
+      <div class="head"><div><h1>Train your eye</h1><p>Old tokens, as they stood one hour in. Keep or pass. Owlore learns how you judge, then shows you how each one ended.</p></div></div>
+      <div class="dkbar" id="dkBar" hidden></div>
+      <div class="card dkstart" id="dkStart"><h2>24 tokens, about five minutes</h2><p class="mid">They come from Hookit, from the last six weeks. Owlore reads them from the chain while you swipe, and what you say stays on this computer.</p><div class="row"><button class="btn hot" id="dkGo">Deal the cards</button></div></div>
+      <div class="card dkstart" id="dkWait" hidden><p class="mid" id="dkWaitText" role="status"></p></div>
+      <div class="card" id="dkCard" hidden><div id="dkBody"></div><div class="dkwhy" id="dkWhy" role="group" aria-label="Why, if you like"></div><div class="dkbtn"><button class="btn ghost" id="dkPass">Pass <kbd>←</kbd></button><button class="btn" id="dkKeep">Keep <kbd>→</kbd></button></div></div>
+      <div id="dkEnd" hidden><div class="card"><div id="dkEndText"></div><ul class="dklist" id="dkList"></ul><p class="msg">Price since that hour, in the money of its pool. It says what happened, not what will.</p><div class="row"><button class="btn" id="dkAgain">Deal new ones</button></div></div></div>
+      <p class="msg err" id="dkMsg" role="status"></p>
+    </section>
+  </main>
+  <div class="film" id="filmBox" hidden><div class="filmin" role="dialog" aria-label="The film of this token"><canvas id="filmCanvas"></canvas><div class="row"><button class="btn hot" id="filmSave">Save the video…</button><button class="btn ghost" id="filmClose">Close</button><p class="msg" id="filmMsg" role="status"></p></div></div></div>
+</div>
+<div class="film" id="pcBox" hidden><div class="filmin" role="dialog" aria-label="Can my PC train AI?">
+  <div class="pcrun" id="pcRun"><h1>Can my PC train AI?</h1><p id="pcStage" role="status"></p><div class="pcbar"><i id="pcBar"></i></div><p class="mid">Owlore trains a model of 135M weights for a few seconds. Everything stays on this computer.</p><div class="row"><button class="btn hot" id="pcGo" hidden>Try again</button><button class="btn ghost" id="pcClose2">Close</button></div></div>
+  <div id="pcDone" hidden><canvas id="pcCanvas"></canvas><div class="row"><button class="btn hot" id="pcPost">Post on X</button><button class="btn" id="pcSave">Save the picture…</button><button class="btn ghost" id="pcAgain">Test again</button><button class="btn ghost" id="pcClose">Close</button></div><p class="msg" id="pcMsg" role="status"></p></div></div></div>
+<div id="toast" role="status"></div>
+<script src="card.js"></script>
+<script src="skins.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+<script src="supply.js"></script>
+<script src="film.js"></script>
+<script src="tokens.js"></script>
+<script src="deck.js"></script>
+<script src="pc.js"></script>
+</body>
+</html>

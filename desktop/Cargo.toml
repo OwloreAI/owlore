@@ -1,0 +1,28 @@
+[package]
+name = "owlore-desktop"
+description = "Owlore desktop app: fine-tune and run language models on your own machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "owlore-desktop"
+path = "src/main.rs"
+
+[features]
+# drives the real window end to end: OWLORE_SELFTEST=1 cargo run --release -p owlore-desktop --features selftest
+selftest = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+owlore-core = { path = "../crates/core" }
+owlore-gpu = { path = "../crates/gpu" }
+owlore-agent = { path = "../crates/agent", features = ["net"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+arboard = { version = "3", default-features = false }

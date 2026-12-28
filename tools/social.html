@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Owlore: pictures for X and for links</title>
+<!-- The profile picture and the banner for X, and the picture a link to the site shows, drawn from Nali's own squares (desktop/ui/skins.js). Serve the project folder, open
+     tools/social.html?avatar at 800 by 800 or tools/social.html?banner at 1500 by 500, and save a screenshot into brand/;
+     tools/social.html?share at 1200 by 630 goes to site/img/share.png. -->
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500&family=Libre+Franklin:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;overflow:hidden;background:#0a1d08}canvas{display:block}.t{position:absolute;left:165px;top:122px;color:#fbfdf6}h1{margin:0;font:500 112px/104px "Brygada 1918",serif;letter-spacing:-2px}p{margin:16px 0 0;font:400 30px/38px "Libre Franklin",sans-serif;color:#d9efe9}</style>
+<canvas id="c"></canvas><div class="t" id="t" hidden><h1>Owlore</h1><p id="p">Teach it once. It remembers.</p></div>
+<script src="../desktop/ui/skins.js"></script>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), skin = id => SKINS.find(s => s.id === id);
+/** look: where the pupils go, in squares; 'shut' closes the eyes. */
+function owl(s, x, y, look, feet = 18) {
+  for (let j = 0; j < feet; j++) for (let i = 0; i < 16; i++) { const k = NALI[j][i]; if (k === ' ') continue; g.fillStyle = k === 'o' ? '#ffffff' : s.at(j, i); g.fillRect(x + i, y + j, 1, 1); }
+  for (const e of [3, 11]) { if (look === 'shut') { g.fillStyle = '#101417'; g.fillRect(x + e - 1, y + 6, 4, 1); } else { g.fillStyle = '#101417'; g.fillRect(x + e + look[0], y + 5 + look[1], 2, 2); } }
+}
+const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], fit = (w, h, px) => { c.width = w; c.height = h; c.style.cssText = `width:${w * px}px;height:${h * px}px;image-rendering:pixelated`; };
+if (location.search === '?avatar') { fit(25, 25, 32); g.fillStyle = '#f0b45a'; g.fillRect(0, 0, 25, 25); owl(skin('nali'), 4, 5, [0, 0], 16); c.style.transform = 'translateX(16px)'; document.body.style.background = '#f0b45a'; }
+else if (location.search === '?share') {
+  fit(60, 32, 20); c.style.marginTop = '-5px'; g.fillStyle = '#fbfdf6'; g.fillRect(0, 0, 60, 32); owl(skin('nali'), 4, 8, [0, 0], 16); document.body.style.background = '#fbfdf6';
+  const t = document.getElementById('t'); t.hidden = false; t.style.cssText = 'left:460px;top:182px;color:#0a1d08'; document.getElementById('p').innerHTML = 'Teach it once. It remembers.<br>AI that learns on your own PC,<br>not in the cloud.'; document.getElementById('p').style.color = '#4d5b47';
+}
+else {
+  fit(150, 50, 10); document.getElementById('t').hidden = false;
+  const sky = ['#0a1d1a', '#0f2b26', '#153b33', '#2c5140', '#6f6a3e', '#c98a3a', '#f0b45a'], stop = [0, .34, .56, .7, .8, .88, 1];
+  for (let y = 0; y < 50; y++) for (let x = 0; x < 150; x++) { const v = y / 49; let i = 0; while (i < 5 && v > stop[i + 1]) i++; const f = (v - stop[i]) / (stop[i + 1] - stop[i]); g.fillStyle = sky[f > (B[y % 4 * 4 + x % 4] + .5) / 16 ? i + 1 : i]; g.fillRect(x, y, 1, 1); }
+  g.fillStyle = '#8fcabf'; for (const [x, y] of [[6, 5], [21, 8], [39, 4], [52, 9], [63, 5], [77, 9], [96, 4], [113, 9], [131, 5], [145, 10]]) g.fillRect(x, y, 1, 1);
+  const hill = (col, h) => { g.fillStyle = col; for (let x = 0; x < 150; x++) { const t = Math.round(h(x)); g.fillRect(x, t, 1, 50 - t); } };
+  hill('#1c4034', x => 45 - 2.6 * Math.sin(x / 17 + 1) - 1.4 * Math.sin(x / 7)); hill('#0d2620', x => 47.4 - 1.6 * Math.sin(x / 23 + 4) - (x * 7919 % 5 < 2 ? 1 : 0));
+  // X cuts up to 125 pixels off each side on some screens: words and owls stay between squares 15 and 135
+  g.save(); g.translate(8, 0);
+  g.fillStyle = '#3a2a1c'; g.fillRect(52, 35, 98, 2); g.fillRect(58, 37, 92, 1); g.fillRect(49, 34, 4, 1); g.fillRect(47, 33, 3, 1); g.fillStyle = '#5a4128'; g.fillRect(52, 35, 98, 1);
+  g.fillStyle = '#1f8f80'; for (const [x, y] of [[45, 32], [46, 31], [47, 32], [46, 32], [55, 38], [56, 39], [55, 39]]) g.fillRect(x, y, 1, 1); g.restore();
+  [['barn', [1, 0]], ['snowy', 'shut'], ['nali', [0, 0]], ['plum', [-1, 0]]].forEach(([id, look], i) => owl(skin(id), 65 + i * 18, 17, look));
+}
+</script>

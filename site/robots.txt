@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://owlore.xyz/sitemap.xml

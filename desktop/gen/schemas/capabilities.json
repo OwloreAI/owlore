@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"What the Owlore window may do","local":true,"windows":["main","nali","studio"],"permissions":["core:default","core:window:allow-start-dragging","dialog:default"]}}

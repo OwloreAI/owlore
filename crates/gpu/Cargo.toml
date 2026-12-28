@@ -1,0 +1,13 @@
+[package]
+name = "owlore-gpu"
+description = "GPU backend for owlore on wgpu (Vulkan, Metal, DirectX 12)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+owlore-core = { path = "../core" }
+wgpu = "31"
+pollster = "0.4"
+serde_json = "1"
+bytemuck = { version = "1", features = ["derive"] }

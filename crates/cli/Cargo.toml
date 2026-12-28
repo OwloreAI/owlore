@@ -1,0 +1,24 @@
+[package]
+name = "owlore-cli"
+description = "The owlore command line: generate, chat, train, export, serve, agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "owlore"
+path = "src/main.rs"
+
+[dependencies]
+owlore-core = { path = "../core" }
+owlore-gpu = { path = "../gpu" }
+owlore-3d = { path = "../scene" }
+owlore-agent = { path = "../agent", features = ["net"] }
+sha2 = "0.11"
+getrandom = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+crossterm = "0.29"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+
+[build-dependencies]
+tauri-winres = "0.3"

@@ -1,0 +1,21 @@
+[Unit]
+Description=Owlore: saves the token's address from /admin
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/env node server.mjs
+WorkingDirectory=/srv/owlore/service
+Environment=PORT=8791 SITE=/srv/owlore/site DATA=/var/lib/owlore/token.json
+# written by set-password.sh; without it /admin cannot save, and the site works as it is
+EnvironmentFile=-/etc/owlore.env
+StateDirectory=owlore
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=200M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

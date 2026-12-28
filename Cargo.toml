@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/gpu", "crates/cli", "crates/agent", "crates/wasm", "crates/scene", "desktop"]
+# the desktop app pulls in Tauri: build it with -p owlore-desktop
+default-members = ["crates/core", "crates/gpu", "crates/cli", "crates/agent", "crates/wasm", "crates/scene"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

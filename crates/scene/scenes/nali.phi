@@ -1,0 +1,40 @@
+# Nali, one cube for each square
+size 1440 960
+camera -14 13 40 look 0 8.9 0 lens 50
+sky studio 1.15
+back #dfe8d4 #c9d6bd
+floor matte #cfdac3 fade 60
+body  = paint #1f8f80
+wing  = paint #146558
+chest = plastic #d9efe9
+spot  = plastic #8fcabf
+gold  = metal #f0a020 rough 0.2
+white = plastic #ffffff
+black = paint #101417
+pixels at 0 0 0 {
+ " #            # "
+ " ###        ### "
+ " ############## "
+ "##www######www##"
+ "#wwwww####wwwww#"
+ "#wwoow#vv#wooww#"
+ "#wwoow#vv#wooww#"
+ "##www######www##"
+ " ############## "
+ "################"
+ "==#.:.:..:.:.#=="
+ "===:.:.::.:.:==="
+ "===.:.:..:.:.==="
+ "===:.:.::.:.:==="
+ " ==.:.:..:.:.== "
+ " =#:.:.::.:.:#= "
+ "  ############  "
+ "   vv      vv   "
+ "#" { box 0.94 round 0.13 body }
+ "=" { box 0.94 round 0.13 wing }
+ "." { box 0.94 round 0.13 chest }
+ ":" { box 0.94 round 0.13 spot }
+ "w" { box 0.94 round 0.13 white }
+ "o" { box 0.94 round 0.13 black }
+ "v" { box 0.94 round 0.13 gold }
+}

@@ -1,0 +1,3 @@
+# Cloudflare Pages: no other site may show these pages inside its own, where a click could be stolen.
+/*
+  X-Frame-Options: SAMEORIGIN

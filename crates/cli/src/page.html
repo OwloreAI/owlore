@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>owlore</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem;color:#1d1d1f;background:#fafafa}
+#log div{white-space:pre-wrap;margin:.6rem 0;padding:.6rem .8rem;border-radius:.5rem}
+.user{background:#e8eefc}.assistant{background:#fff;border:1px solid #ddd}
+form{display:flex;gap:.5rem;position:sticky;bottom:0;background:#fafafa;padding:.5rem 0}
+textarea{flex:1;font:inherit;padding:.5rem;resize:vertical}button{font:inherit;padding:0 1rem}
+label{font-size:.85rem;color:#555}
+</style></head><body>
+<h1>owlore</h1>
+<label>API key (if the server needs one) <input id="key" type="password" autocomplete="off"></label>
+<div id="log" aria-live="polite"></div>
+<form id="f"><label for="q" hidden>Message</label><textarea id="q" rows="2" placeholder="Type a message, Enter to send"></textarea><button>Send</button></form>
+<script>
+const msgs = [], log = document.getElementById('log'), q = document.getElementById('q'), key = document.getElementById('key');
+key.value = localStorage.owloreKey || '';
+function add(role, text) { const d = document.createElement('div'); d.className = role; d.textContent = text; log.append(d); d.scrollIntoView(); return d }
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('f').requestSubmit() } });
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault(); const text = q.value.trim(); if (!text) return; q.value = '';
+  localStorage.owloreKey = key.value; msgs.push({role: 'user', content: text}); add('user', text);
+  const out = add('assistant', '…'); let reply = '';
+  const headers = {'Content-Type': 'application/json'}; if (key.value) headers.Authorization = 'Bearer ' + key.value;
+  const r = await fetch('/v1/chat/completions', {method: 'POST', headers, body: JSON.stringify({messages: msgs, stream: true, max_tokens: 512, temperature: 0.7})});
+  if (!r.ok) { out.textContent = 'error: ' + ((await r.json()).error || {}).message; msgs.pop(); return }
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+  for (;;) {
+    const {done, value} = await rd.read(); if (done) break;
+    buf += dec.decode(value, {stream: true}); const ev = buf.split('\n\n'); buf = ev.pop();
+    for (const x of ev) { const d = x.replace(/^data: /, ''); if (d === '[DONE]') continue; const c = JSON.parse(d).choices[0].delta.content; if (c) { reply += c; out.textContent = reply } }
+  }
+  msgs.push({role: 'assistant', content: reply});
+};
+</script></body></html>

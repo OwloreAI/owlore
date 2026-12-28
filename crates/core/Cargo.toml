@@ -1,0 +1,22 @@
+[package]
+name = "owlore-core"
+description = "Load, fine-tune, export and run Llama-family language models, in plain Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+fancy-regex = "0.14"
+unicode-normalization = "0.1"
+rayon = "1"
+gemm = { version = "0.18", default-features = false, features = ["rayon", "std"] }
+minijinja = { version = "2", features = ["loop_controls", "json", "preserve_order"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+memmap2 = "0.9"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gemm = { version = "0.18", default-features = false, features = ["wasm-simd128-enable"] }
