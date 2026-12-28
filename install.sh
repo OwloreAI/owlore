@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs the owlore command for this user, on Linux and macOS. The copy attached to a release knows its repository:
-#   curl -fsSL https://github.com/OWNER/REPO/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/OwloreAI/owlore/releases/latest/download/install.sh | sh
 # It takes the latest release from GitHub, checks it against the digest GitHub publishes, and puts one file in
 # ~/.local/bin (or OWLORE_BIN). Nothing else is written, and no administrator rights are asked for.
 set -eu

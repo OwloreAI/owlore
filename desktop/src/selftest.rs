@@ -8,7 +8,7 @@ fn dir() -> PathBuf { std::env::var("OWLORE_SELFTEST_DIR").map(Into::into).unwra
     println!("[selftest] {line}");
     fs::create_dir_all(dir()).ok(); if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(dir().join("log.txt")) { writeln!(f, "[selftest] {line}").ok(); }
 }
-#[tauri::command] pub fn selftest_text() -> String { fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../README.md")).unwrap_or_default() }
+#[tauri::command] pub fn selftest_text() -> String { fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../docs/reference.md")).unwrap_or_default() }
 #[tauri::command] pub fn selftest_env(name: String) -> Option<String> { std::env::var(format!("OWLORE_SELFTEST_{name}")).ok() }
 #[tauri::command] pub fn selftest_dir() -> String { let d = dir(); fs::create_dir_all(&d).ok(); d.to_string_lossy().into() }
 /// A picture of the app's window, for looking at the run afterwards.

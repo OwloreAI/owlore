@@ -7,7 +7,7 @@ import os, pathlib, shutil, subprocess, sys, zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent; HOME = str(pathlib.Path.home()); TARGET = pathlib.Path(os.environ.get('CARGO_TARGET_DIR', ROOT / 'target'))
 SIMD = '-C target-feature=+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext'
 def build(flags, *args):
-    env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS='\x1f'.join([f'--remap-path-prefix={HOME}=~', *flags.split()])); subprocess.run(['cargo', 'build', '--release', *args], cwd=ROOT, env=env, check=True)
+    env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS='\x1f'.join([f'--remap-path-prefix={HOME}=~', f'--remap-path-prefix={ROOT}=owlore', f'--remap-path-prefix={TARGET}=build', *flags.split()])); subprocess.run(['cargo', 'build', '--release', *args], cwd=ROOT, env=env, check=True)
 def clean(f):
     b = f.read_bytes().lower(); name = pathlib.Path(HOME).name.lower()
     for s in (rf'users\{name}', f'users/{name}', f'home/{name}'):

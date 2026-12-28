@@ -1,5 +1,5 @@
 # Installs the owlore command for this user on Windows, in PowerShell. The copy attached to a release knows its repository:
-#   irm https://github.com/OWNER/REPO/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/OwloreAI/owlore/releases/latest/download/install.ps1 | iex
 # It takes the latest release from GitHub, checks it against the digest GitHub publishes, puts one file in
 # %LOCALAPPDATA%\Owlore\bin (or OWLORE_BIN) and adds that folder to this user's PATH. No administrator rights are asked for.
 & {
