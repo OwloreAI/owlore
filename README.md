@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/OwloreAI/owlore/actions/workflows/download.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/download.yml/badge.svg" alt="The Windows download, opened and trained in"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f80" alt="MIT license"></a>
   <a href="https://owlore.xyz"><img src="https://img.shields.io/badge/site-owlore.xyz-f0a020" alt="owlore.xyz"></a>
 </p>
@@ -78,6 +79,8 @@ The engine is compared with the tools people already trust, and the commands to 
 - **Against Transformers:** the same tokens and the same greedy text, on three real models.
 - **Against PyTorch and PEFT:** gradients agree within 2.5e-6, and adapters load in PEFT with the same loss.
 - **Against llama.cpp:** exported Q8_0 and Q4_0 weights are identical byte for byte.
+- **The Windows download itself:** a [script](tests/download_check.mjs) takes the zip from owlore.xyz, compares its SHA-256, opens the app,
+  trains the built-in model, exports it and opens the result again. [See its runs](https://github.com/OwloreAI/owlore/actions/workflows/download.yml), with pictures.
 
 What does not work yet is written down too: see [known limits](docs/reference.md#known-limits). The main ones: ready-made downloads are for
 Windows only, and training on the GPU is LoRA only.

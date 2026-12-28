@@ -1,0 +1,25 @@
+# The Windows app from owlore.xyz, exactly as people download it, on a clean Windows machine of GitHub:
+# check its SHA-256, open it, train a model in it, export it and open it again. Started from the Actions tab.
+name: Windows download
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node tests/download_check.mjs out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: out

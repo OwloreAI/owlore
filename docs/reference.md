@@ -56,7 +56,7 @@ same page uses sample data and says "SAMPLE DATA".
 **Pages** (`site/*.html`, plain files that any static host can serve): Engine, Teach Me (a small model learns a yes/no trick from about 24
 answers, or as many as fit in 30 seconds), 3D (the studio in the browser), Try it (correct SmolLM2 or train a model on your own text in the tab,
 then take the GGUF), Learn (7 chapters), Roadmap, Community, Token and Download. After changing one, run `python tools/pages.py`: it writes the shared
-bar and footer, copies what the pages share with the app, and puts the size and SHA-256 of the downloads in place. GitHub, X, Telegram and
+bar and footer, copies what the pages share with the app, and puts the size and SHA-256 of the downloads in place. GitHub, X and
 the token are set in `site/links.js`; while one is empty, its buttons stay hidden.
 
 **Downloads**: `python tools/package.py [app] [cli] [studio] [learn]` builds what `site/download/`, `site/3d/` and `site/learn/` hold, and stops when a file
@@ -109,6 +109,7 @@ Qwen2.5-0.5B-Instruct, gemma-3-270m-it.
 | GPU vs CPU training | `cargo test -p owlore-gpu --test train`, `cargo run --release -p owlore-gpu --example train_check` | 4 small architectures: loss ≤1.5e-7, LoRA gradients ≤1e-5 (f32/f16/Q8/Q4); SmolLM2 20 steps GPU f32 = CPU within 8.9e-6 at each step; Qwen2.5-0.5B QLoRA Q4 fits (peak ~3 GB RAM) |
 | `owlore train --gpu --weights q4` | SmolLM2, 12 steps | the adapter loads on the CPU: loss 2.02 → 1.10; `--time` saves the last weights |
 | Desktop app (Tauri 2) | `cargo build --release -p owlore-desktop --features selftest`, then run it with `OWLORE_SELFTEST=1` | PASSED in the real window: training on text, chat with the cache (228/243 tokens reused), 2 lesson versions (3.396 → 0.041), reopening, adapter / merged / GGUF export |
+| The Windows download | `node tests/download_check.mjs` (takes the zip from owlore.xyz) | PASSED on December 28, 2026: SHA-256 as on the page, 30 training steps in the real window (loss on held-out text 5.8390 → 5.0352 in 5.9 s), the three exports, and the saved version opened again writes the same |
 | `owlore check` | the public node of Ink, 4 real Hookit tokens | 34 to 68 seconds each, several at once; EQUI: 2,523 holders from 63,853 transfers, 9 checks. Price and market cap within 0.1% of DexScreener on the two it lists. No token has left the launch curve of the Classic factory yet, so that path is only read, not tested |
 | Paid answers | `python tests/pay_check.py MODEL target/release/owlore` (mock node) | 7/7: 402 without a key; unique amounts; underpayment ignored; an exact transfer → exactly 2 answers, also with 6 requests at once; the key is not in the ledger |
 | New desktop windows | `cargo build --release -p owlore-desktop --features selftest`, then `python tests/app_check.py` (mock chain) | PASSED: copying a contract, watching launches, the mp4 film, the deck of 24 cards (22 of 23 guessed), changing colour, the PC test, 3D (picture, SVG, DXF) |
