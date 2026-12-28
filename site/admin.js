@@ -7,7 +7,7 @@
   /** Ask the chain what stands at the address before anybody else sees it. */
   async function look() {
     const w = want(), me = ++seen, box = $('activity'), note = (t, bad) => { $('aI').textContent = t; $('aI').classList.toggle('bad', !!bad); }; info = null; box.hidden = true; box.run = (box.run || 0) + 1;
-    if (!w.token) return note('Empty: the site says there is no token yet.'); if (!good(w.token)) return note('An address starts with 0x and has 42 characters.', true); note('Asking the chain…');
+    if (!w.token) return note('Empty: the site says coming soon.'); if (!good(w.token)) return note('An address starts with 0x and has 42 characters.', true); note('Asking the chain…');
     try { const i = await Chain.token(w.token); if (me !== seen) return; info = i; if (!i) return note('There is no token at this address on Ink.', true); const same = i.symbol.toLowerCase() === w.ticker.toLowerCase(); note(`Found ${i.name} ($${i.symbol}) on Ink.${same ? '' : ` The ticker below says $${w.ticker}.`}`, !same); box.hidden = false; Chain.show(box, w.token, w.treasury.filter(good)); }
     catch (e) { if (me === seen) note(`The chain could not be asked: ${e.message}.`, true); }
   }
