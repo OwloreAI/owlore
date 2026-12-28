@@ -1,5 +1,6 @@
 // The Windows app people download, run for real: check its SHA-256 against the page, open it, and through its own window
 // train a model, export it and open it again. Needs Windows and Node 22 or newer.
+// In a terminal that runs as administrator, WebView2 takes its debugging port from the registry only: see .github/workflows/download.yml.
 //   node tests/download_check.mjs [folder for the pictures] [site or a .zip on this computer]
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -11,7 +12,7 @@ const out = resolve(process.argv[2] || 'out'), from = process.argv[3] || 'https:
 const must = (ok, what) => { if (!ok) throw new Error(what); }, wait = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
-let zip; const text = readFileSync(new URL('../docs/reference.md', import.meta.url), 'utf8');
+let zip; const text = readFileSync(new URL('../docs/reference.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 if (from.startsWith('http')) {
   const get = async p => { const r = await fetch(from + p); must(r.ok, `${p}: ${r.status}`); return r; };
   zip = Buffer.from(await (await get('/download/Owlore-windows-x64.zip')).arrayBuffer());
@@ -45,7 +46,7 @@ try {
   must(!t.error && t.steps > 0, 'training: ' + t.error); must(t.best_val < t.base_val, `the held-out loss did not fall: ${t.base_val} -> ${t.best_val}`);
   console.log(`trained ${t.steps} steps in ${t.secs.toFixed(1)} s, loss on held-out text ${t.base_val.toFixed(4)} -> ${t.best_val.toFixed(4)}`); await shot('1-trained');
 
-  const say = `await invoke('generate_text', { opts: { id: 'check', prompt: 'Owlore', max: 24, temperature: 0, top_p: 1, adapter: ADAPTER, chat: false, system: '' } })`;
+  const say = `await invoke('generate_text', { opts: { id: 'check', prompt: 'The model', max: 24, temperature: 0, top_p: 1, adapter: ADAPTER, chat: false, system: '' } })`;
   const [before, after] = [await run('return ' + say.replace('ADAPTER', 'false')), await run('return ' + say.replace('ADAPTER', 'true'))];
   must(before && after && before !== after, 'the trained model writes the same as before'); console.log('before:', JSON.stringify(before)); console.log('after: ', JSON.stringify(after));
 

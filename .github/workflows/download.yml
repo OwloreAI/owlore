@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # this machine works as an administrator, and there WebView2 takes its debugging port from the registry only
+      - run: reg add HKLM\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments /v Owlore.exe /d "--remote-debugging-port=9377" /f
+        shell: cmd
       - run: node tests/download_check.mjs out
       - if: always()
         uses: actions/upload-artifact@v4
