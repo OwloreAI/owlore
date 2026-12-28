@@ -12,6 +12,7 @@
   <a href="https://github.com/OwloreAI/owlore/actions/workflows/download.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/download.yml/badge.svg" alt="The Windows download, opened and trained in"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f80" alt="MIT license"></a>
   <a href="https://owlore.xyz"><img src="https://img.shields.io/badge/site-owlore.xyz-f0a020" alt="owlore.xyz"></a>
+  <a href="https://x.com/OwloreAI"><img src="https://img.shields.io/badge/X-@OwloreAI-0a1d08" alt="@OwloreAI on X"></a>
 </p>
 
 <p align="center">
