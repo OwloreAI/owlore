@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/ci.yml/badge.svg?event=push" alt="Tests on Linux, Windows and in the browser build"></a>
   <a href="https://github.com/OwloreAI/owlore/actions/workflows/download.yml"><img src="https://github.com/OwloreAI/owlore/actions/workflows/download.yml/badge.svg" alt="The Windows download, opened and trained in"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f8f80" alt="MIT license"></a>
   <a href="https://owlore.xyz"><img src="https://img.shields.io/badge/site-owlore.xyz-f0a020" alt="owlore.xyz"></a>
@@ -82,6 +82,8 @@ The engine is compared with the tools people already trust, and the commands to 
 - **Against llama.cpp:** exported Q8_0 and Q4_0 weights are identical byte for byte.
 - **The Windows download itself:** a [script](tests/download_check.mjs) takes the zip from owlore.xyz, compares its SHA-256, opens the app,
   trains the built-in model, exports it and opens the result again. [See its runs](https://github.com/OwloreAI/owlore/actions/workflows/download.yml), with pictures.
+- **On every push:** Linux, Windows and the browser build. The Mac test is started by hand, because GitHub rarely has a Mac free for this
+  repository: it last passed on December 28, 2026, and later changes have not run on a Mac yet.
 
 What does not work yet is written down too: see [known limits](docs/reference.md#known-limits). The main ones: ready-made downloads are for
 Windows only, and training on the GPU is LoRA only.

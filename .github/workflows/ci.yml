@@ -1,5 +1,5 @@
 # Every push and pull request: build, run the Rust tests, train and export for real, and check the browser build.
-# Started by hand from the Actions tab, it also opens the desktop app on macOS and Linux.
+# Started by hand from the Actions tab, it also runs the tests on a Mac and opens the desktop app on macOS and Linux.
 # The comparisons against PyTorch, PEFT, Transformers and llama.cpp are in tests/ and need the models.
 name: CI
 
@@ -18,7 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15-intel, windows-latest]
+        # Macs only when started by hand: GitHub rarely has one free for this repository
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "macos-15-intel", "windows-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
