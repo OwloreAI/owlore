@@ -52,35 +52,26 @@
   /** The side of one square of the hero, in CSS pixels. */
   function unit(w) { return w >= 1100 ? Math.min(12, Math.max(6, Math.round(w / 175))) : Math.min(8, Math.max(4, Math.floor(w / 80))); }
 
-  /** The sky of the hero: the light on the horizon breathes, northern lights drift and gather over the pointer, clouds and birds pass, the wind is in the pines, and a train crosses the valley. */
+  /** The sky of the hero: the light on the horizon breathes, northern lights drift and gather over the pointer, clouds and birds pass, and the wind is in the pines. */
   function alive(c, box) {
     const s = SKIES.hero, n32 = k => (255 << 24 | parseInt(k.slice(5, 7), 16) << 16 | parseInt(k.slice(3, 5), 16) << 8 | parseInt(k.slice(1, 3), 16)) >>> 0, col = s.c.map(n32), glow = ['#1a4f45', '#1f6b5d', '#2f8f7d'].map(n32);
-    let w, h, g, img, px32, back, front, pines, rail, under, words, stars, clouds, home, flies, on = true, lamp = null, warm = 0, spot = [0, 0];
+    let w, h, g, img, px32, back, front, pines, words, stars, clouds, home, flies, on = true, lamp = null, warm = 0, spot = [0, 0];
     const top = x => Math.round(h - (7 + 3 * Math.sin(x / 17 + 1) + 1.6 * Math.sin(x / 7)) * Math.max(1, h / 110)), low = x => Math.round(h - (3.4 + 1.8 * Math.sin(x / 23 + 4) + (x * 7919 % 5 < 2 ? 1 : 0)) * Math.max(1, h / 110));
     function place() {
       const px = unit(box.clientWidth); [w, h] = size(c, px); g = c.getContext('2d'); img = g.createImageData(w, h); px32 = new Uint32Array(img.data.buffer); stars = starsOf(w, h, px, box); words = wordsIn(box, px);
       clouds = Array.from({ length: Math.max(4, Math.round(w / 32)) }, (_, i) => ({ x: at(i, 11) * (w + 50), y: Math.round(h * (.5 + .27 * at(i, 12))), v: .5 + 1.1 * at(i, 13), rows: [.35, .6, 1, .85].map((k, r) => [Math.round((1 - k) * 9 + at(i * 7 + r, 14) * 4), Math.round((14 + 12 * at(i, 15)) * k)]) }));
       flies = Array.from({ length: Math.round(w / 11) }, (_, i) => [at(i, 21) * w, h - 3 - at(i, 22) * 15, at(i, 23) * 9]);
-      // what stands still: the far hills with a viaduct, and the near hills with one small house
-      const track = r => { r('#5a4128', 0, rail, w, 1); r('#2b2016', 0, rail + 1, w, 1); for (let x = 5; x < w; x += 14) { r('#2b2016', x, rail + 2, 2, h); r('#2b2016', x - 1, rail + 2, 4, 1); } };
+      // what stands still: the far hills, and the near hills with one small house
       const layer = f => { const c = document.createElement('canvas'); c.width = w; c.height = h; const l = c.getContext('2d'); f((k, ...a) => { l.fillStyle = k; l.fillRect(...a); }); return c; };
-      const hx = Math.round(w * (w * px >= 1100 ? .4 : .8)), hy = Math.min(...[0, 3, 6, 9].map(i => Math.min(top(hx + i), low(hx + i)))) + 1; home = [hx, hy]; under = w * px < 1100; rail = under ? h - 5 : Math.round(h - 10 * Math.max(1, h / 110)); // on small screens the owls sit low: the train runs under their branch
+      const hx = Math.round(w * (w * px >= 1100 ? .4 : .8)), hy = Math.min(...[0, 3, 6, 9].map(i => Math.min(top(hx + i), low(hx + i)))) + 1; home = [hx, hy];
       pines = [[], []]; for (let i = 0; i < w / 6; i++) { const x = Math.floor(at(i, 31) * w); if (Math.abs(x - hx - 5) > 9) pines[0].push([x, top(x) + 1, 5 + Math.floor(at(i, 32) * 6), at(i, 33) > .5 ? '#1c4034' : '#17372d']); }
       for (let i = 0; i < w / 9; i++) { const x = Math.floor(at(i, 41) * w); pines[1].push([x, low(x) + 1, 3 + Math.floor(at(i, 42) * 5), s.hills[1]]); }
-      back = layer(r => { for (let x = 0; x < w; x++) r(s.hills[0], x, top(x), 1, h); if (!under) track(r); });
-      front = layer(r => { for (let x = 0; x < w; x++) r(s.hills[1], x, low(x), 1, h); r('#241a12', hx, hy - 5, 10, 6); for (let j = 0; j < 4; j++) r('#120d09', hx - 1 + j, hy - 6 - j, 12 - j * 2, 1); r('#120d09', hx + 7, hy - 10, 1, 3); if (under) track(r); });
+      back = layer(r => { for (let x = 0; x < w; x++) r(s.hills[0], x, top(x), 1, h); });
+      front = layer(r => { for (let x = 0; x < w; x++) r(s.hills[1], x, low(x), 1, h); r('#241a12', hx, hy - 5, 10, 6); for (let j = 0; j < 4; j++) r('#120d09', hx - 1 + j, hy - 6 - j, 12 - j * 2, 1); r('#120d09', hx + 7, hy - 10, 1, 3); });
       draw(6);
     }
     /** A pine: the wind comes in gusts from the left and bends the top the most. */
     const pine = (r, t, [x, y, n, k]) => { const wind = 1.1 + 1.5 * Math.sin(t * 1.5 - x / 15) + .5 * Math.sin(t * 4 + x); for (let j = 0; j < n; j++) { const b = j % 3 + Math.floor(j / 3); r(k, x - b + Math.round(wind * (1 - j / n) * Math.min(1, n / 8)), y - n + j, b * 2 + 1, 1); } r(k, x, y, 1, 2); };
-    /** The night train, its nose at X: an engine, three cars in the colours of the owls, steam and a lamp. */
-    function train(r, t, X) {
-      const Y = rail, wheels = (x, n) => { for (let i = 0; i < n; i++) { r('#120d09', x + i * 4, Y - 2, 2, 2); r('#c9893e', x + i * 4 + (Math.floor(t * 8) % 2), Y - 2 + (Math.floor(t * 8) >> 1) % 2, 1, 1); } };
-      for (let i = 8; i >= 0; i--) { const q = (t * 2 % 1 + i) / 9, z = 1 + Math.round(q * 3); r(q < .3 ? '#f1f4f8' : q < .65 ? '#cfd8cf' : '#a3ad94', Math.round(X - 3 - q * 36), Math.round(Y - 11 - q * 10 + Math.sin(i + t)), z + 1, z); }
-      for (let i = 1; i < 14; i++) for (let j = 0; j <= i >> 2; j++) if ((X + i + j) % 2) r('#ffdc8f', X + i, Y - 4 + j, 1, 1);
-      r('#b5432f', X - 10, Y - 7, 10, 5); r('#d9634a', X - 10, Y - 7, 10, 1); r('#8f3324', X - 15, Y - 9, 6, 7); r('#120d09', X - 16, Y - 10, 8, 1); r('#120d09', X - 4, Y - 10, 2, 3); r('#120d09', X - 5, Y - 10, 4, 1); r('#ffdc8f', X - 13, Y - 8, 3, 2); r('#fff4cf', X - 1, Y - 5, 1, 2); wheels(X - 14, 4);
-      ['#1f8f80', '#8a56a6', '#d8a25c'].forEach((k, i) => { const x = X - 30 - i * 15; r('#120d09', x + 13, Y - 3, 2, 1); r(k, x, Y - 8, 13, 6); r('#120d09', x - 1, Y - 9, 15, 1); for (const a of [1, 5, 9]) r('#ffdc8f', x + a, Y - 7, 3, 2); wheels(x + 1, 3); });
-    }
     function draw(t) {
       warm += ((lamp ? 1 : 0) - warm) * .12; if (lamp) spot = spot.map((v, i) => v + (lamp[i] - v) * (warm < .1 ? 1 : .25));
       for (let x = 0; x < w; x++) {
@@ -102,8 +93,8 @@
       for (const o of clouds) { const X = Math.round((o.x + t * o.v * 4) % (w + 50) - 34), warm = o.y > h * .68; o.rows.forEach(([a, b], j) => r(j === 3 ? (warm ? '#e0a04c' : '#4d6a4c') : j === 0 ? (warm ? '#a98a4c' : '#416b5b') : warm ? '#8a7844' : '#3d6656', X + a, o.y + j, b, 1)); }
       // five birds in a wedge, over the headline
       const fly = Math.min(h * .13, Math.max(12, Math.min(...words.map(o => o[1])) - 9)), B = w + 40 - (t * 11 + w * .5) % (w + 90); for (let i = 0; i < 5; i++) { const a = Math.ceil(i / 2), x = Math.round(B + a * 10), y = Math.round(fly + (i % 2 ? a : -a) * 3.4 + Math.sin(t * 1.2 + i)), up = [2, 1, 0, -1, 0, 1][Math.floor(t * 9 + i * 1.7) % 6]; sky('#dcebe2', x - 1, y, 3, 1); for (const m of [-1, 1]) { sky('#dcebe2', x + m * 2, y - Math.sign(up), 1, 1); sky('#a9cfc2', x + m * 3, y - up, 1, 1); } }
-      for (const o of pines[0]) pine(r, t, o); g.drawImage(back, 0, 0); const X0 = Math.round(((t - 6) * 15 + w * .4 + 14) % (w + 130)) - 14; if (!under) train(r, t, X0);
-      for (const o of pines[1]) pine(r, t, o); g.drawImage(front, 0, 0); if (under) train(r, t, X0); const [X, Y] = home; r(Math.sin(t * 5) + Math.sin(t * 3.1) > 1.2 ? '#f0b45a' : '#ffdc8f', X + 2, Y - 3, 2, 2); r('#ffdc8f', X + 6, Y - 3, 2, 2);
+      for (const o of pines[0]) pine(r, t, o); g.drawImage(back, 0, 0);
+      for (const o of pines[1]) pine(r, t, o); g.drawImage(front, 0, 0); const [X, Y] = home; r(Math.sin(t * 5) + Math.sin(t * 3.1) > 1.2 ? '#f0b45a' : '#ffdc8f', X + 2, Y - 3, 2, 2); r('#ffdc8f', X + 6, Y - 3, 2, 2);
       for (let i = 0; i < 5; i++) { const q = (t * .45 + i / 5) % 1; r(q < .5 ? '#a9beb2' : '#6f8f80', X + 7 + Math.round(q * 7 + Math.sin(q * 9 + i)), Y - 11 - Math.round(q * 13), q < .3 ? 1 : 2, q < .3 ? 1 : 2); }
       for (const [x, y, k] of flies) if (Math.sin(t * 1.3 + k * 5) > .1) r(Math.sin(t * 1.3 + k * 5) > .6 ? '#ffe9ae' : '#d9b45c', Math.round(x + 5 * Math.sin(t * .35 + k)), Math.round(y + 2.5 * Math.sin(t * .6 + k * 2)), 1, 1);
     }
