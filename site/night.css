@@ -1,4 +1,4 @@
-/* The night of the banner over style.css, pages.css and learn.css: loaded last. The scenes are drawn by sky.js. */
+/* The night of the banner over style.css, pages.css and learn.css: loaded last. The scenes are drawn by shared/sky.js. */
 :root {
   color-scheme: dark;
   --bg: #0d2620; --ink: #f6f8ee; --muted: #a9beb2; --dark: #f0b45a; --line: #26493e; --pill: #1d4539;
@@ -63,7 +63,7 @@ a.pane:hover { background: var(--panel-2); } a.pane[aria-disabled] { background:
 .cells i { background: var(--green); } .bar, .bar i, .lg-bar, .bars i { border-radius: 0; }
 .stat.bad, .lg-no, .act .k-sell { color: #ff9d85; } .act .k-buy, .act .k-buyback { color: #7fd6a4; } .act .k-burn { color: var(--dark); }
 .shots img { border: 0; }
-.scene { background: none; } .dm-b { border-radius: 0; background: #f6f8ee; color: #0d2620; } .dm-b small { color: #56685e; } .nw { border-radius: 0; }
+.scene { background: none; } .dm-b { border-radius: 0; background: #f6f8ee; color: #0d2620; } .dm-b small { color: #56685e; } .nw { border-radius: 0; background: #0a1d1a; border-color: #3d6656; }
 .ask-pill { border: 0; background: #2f6656; } .ask-pill:hover { background: #3b7b69; } .ask-box { border-radius: 0; border-color: var(--edge); background: var(--panel); }
 
 /* proof: four cards, four owls */

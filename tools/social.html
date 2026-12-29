@@ -15,21 +15,19 @@ function owl(s, x, y, look, feet = 18) {
 }
 const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], fit = (w, h, px) => { c.width = w; c.height = h; c.style.cssText = `width:${w * px}px;height:${h * px}px;image-rendering:pixelated`; };
 if (location.search === '?avatar') { fit(25, 25, 32); g.fillStyle = '#f0b45a'; g.fillRect(0, 0, 25, 25); owl(skin('nali'), 4, 5, [0, 0], 16); c.style.transform = 'translateX(16px)'; document.body.style.background = '#f0b45a'; }
-else if (location.search === '?share') {
-  fit(60, 32, 20); c.style.marginTop = '-5px'; g.fillStyle = '#fbfdf6'; g.fillRect(0, 0, 60, 32); owl(skin('nali'), 4, 8, [0, 0], 16); document.body.style.background = '#fbfdf6';
-  const t = document.getElementById('t'); t.hidden = false; t.style.cssText = 'left:460px;top:182px;color:#0a1d08'; document.getElementById('p').innerHTML = 'Teach it once. It remembers.<br>AI that learns on your own PC,<br>not in the cloud.'; document.getElementById('p').style.color = '#4d5b47';
-}
 else {
-  fit(150, 50, 10); document.getElementById('t').hidden = false;
-  const sky = ['#0a1d1a', '#0f2b26', '#153b33', '#2c5140', '#6f6a3e', '#c98a3a', '#f0b45a'], stop = [0, .34, .56, .7, .8, .88, 1];
-  for (let y = 0; y < 50; y++) for (let x = 0; x < 150; x++) { const v = y / 49; let i = 0; while (i < 5 && v > stop[i + 1]) i++; const f = (v - stop[i]) / (stop[i + 1] - stop[i]); g.fillStyle = sky[f > (B[y % 4 * 4 + x % 4] + .5) / 16 ? i + 1 : i]; g.fillRect(x, y, 1, 1); }
-  g.fillStyle = '#8fcabf'; for (const [x, y] of [[6, 5], [21, 8], [39, 4], [52, 9], [63, 5], [77, 9], [96, 4], [113, 9], [131, 5], [145, 10]]) g.fillRect(x, y, 1, 1);
-  const hill = (col, h) => { g.fillStyle = col; for (let x = 0; x < 150; x++) { const t = Math.round(h(x)); g.fillRect(x, t, 1, 50 - t); } };
+  // the banner, and the same night as a link preview: the words above, the owls below
+  const share = location.search === '?share', W = share ? 120 : 150, H = share ? 63 : 50; fit(W, H, 10); const words = document.getElementById('t'); words.hidden = false;
+  if (share) { words.style.cssText = 'left:70px;top:52px'; words.querySelector('h1').style.cssText = 'font-size:124px;line-height:112px'; document.getElementById('p').style.cssText = 'font-size:36px;line-height:46px'; document.getElementById('p').innerHTML += '<br><span style="color:#a9beb2;font-size:28px">AI that learns on your own PC, not in the cloud.</span>'; }
+  const sky = ['#0a1d1a', '#0f2b26', '#153b33', '#2c5140', '#6f6a3e', '#c98a3a', '#f0b45a'], stop = [0, .34, .56, .7, .8, .88, 1], dot = (k, ...a) => { g.fillStyle = k; g.fillRect(...a); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = y / (H - 1); let i = 0; while (i < 5 && v > stop[i + 1]) i++; const f = (v - stop[i]) / (stop[i + 1] - stop[i]); dot(sky[f > (B[y % 4 * 4 + x % 4] + .5) / 16 ? i + 1 : i], x, y, 1, 1); }
+  for (const [x, y] of share ? [[4, 3], [58, 4], [69, 12], [83, 5], [97, 11], [112, 4], [106, 22], [90, 25], [3, 33], [22, 38], [116, 31]] : [[6, 5], [21, 8], [39, 4], [52, 9], [63, 5], [77, 9], [96, 4], [113, 9], [131, 5], [145, 10]]) dot('#8fcabf', x, y, 1, 1);
+  const hill = (col, h) => { for (let x = 0; x < W; x++) { const t = Math.round(h(x)) + H - 50; dot(col, x, t, 1, H - t); } };
   hill('#1c4034', x => 45 - 2.6 * Math.sin(x / 17 + 1) - 1.4 * Math.sin(x / 7)); hill('#0d2620', x => 47.4 - 1.6 * Math.sin(x / 23 + 4) - (x * 7919 % 5 < 2 ? 1 : 0));
-  // X cuts up to 125 pixels off each side on some screens: words and owls stay between squares 15 and 135
-  g.save(); g.translate(8, 0);
-  g.fillStyle = '#3a2a1c'; g.fillRect(52, 35, 98, 2); g.fillRect(58, 37, 92, 1); g.fillRect(49, 34, 4, 1); g.fillRect(47, 33, 3, 1); g.fillStyle = '#5a4128'; g.fillRect(52, 35, 98, 1);
-  g.fillStyle = '#1f8f80'; for (const [x, y] of [[45, 32], [46, 31], [47, 32], [46, 32], [55, 38], [56, 39], [55, 39]]) g.fillRect(x, y, 1, 1); g.restore();
-  [['barn', [1, 0]], ['snowy', 'shut'], ['nali', [0, 0]], ['plum', [-1, 0]]].forEach(([id, look], i) => owl(skin(id), 65 + i * 18, 17, look));
+  // X cuts up to 125 pixels off each side of the banner on some screens: words and owls stay between squares 15 and 135
+  g.save(); g.translate(share ? -13 : 8, share ? 18 : 0);
+  dot('#3a2a1c', 52, 35, 98, 2); dot('#3a2a1c', 58, 37, 92, 1); dot('#3a2a1c', 49, 34, 4, 1); dot('#3a2a1c', 47, 33, 3, 1); dot('#5a4128', 52, 35, 98, 1);
+  for (const [x, y] of [[45, 32], [46, 31], [47, 32], [46, 32], [55, 38], [56, 39], [55, 39]]) dot('#1f8f80', x, y, 1, 1);
+  [['barn', [1, 0]], ['snowy', 'shut'], ['nali', [0, 0]], ['plum', [-1, 0]]].forEach(([id, look], i) => owl(skin(id), 57 + i * 18, 17, look)); g.restore();
 }
 </script>

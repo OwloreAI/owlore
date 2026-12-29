@@ -7,7 +7,7 @@
   "app": {
     "withGlobalTauri": true,
     "windows": [
-      { "label": "main", "title": "Owlore", "width": 1280, "height": 840, "minWidth": 960, "minHeight": 640, "dragDropEnabled": true }
+      { "label": "main", "title": "Owlore", "width": 1280, "height": 840, "minWidth": 960, "minHeight": 640, "dragDropEnabled": true, "theme": "Dark", "backgroundColor": "#0d2620" }
     ],
     "security": {
       "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src blob:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' ipc: http://ipc.localhost"

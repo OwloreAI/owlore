@@ -1,7 +1,7 @@
 'use strict';
 // What the app, Nali's own window and the film share: the parts of a supply, and one check in a few words.
-const KINDS = [['deployer', 'the deployer', '#f0a020'], ['linked', 'linked to the deployer', '#f6c46a'], ['wallet', 'wallets above 0.5%', '#e9e8e2'], ['contract', 'other contracts', '#a99fd0'], ['pool', 'the pool', '#5f7ca6'], ['locked', 'locked', '#2bb5a3'], ['burn', 'burned', '#33353b']];
-const REST = ['rest', 'everyone else', '#74777f'];
+const KINDS = [['deployer', 'the deployer', '#f0a020'], ['linked', 'linked to the deployer', '#f6c46a'], ['wallet', 'wallets above 0.5%', '#e9e8e2'], ['contract', 'other contracts', '#a99fd0'], ['pool', 'the pool', '#5f7ca6'], ['locked', 'locked', '#2bb5a3'], ['burn', 'burned', '#33564b']];
+const REST = ['rest', 'everyone else', '#789488'];
 const shortAdr = a => a.slice(0, 6) + '…' + a.slice(-4), pc = v => v >= 10 ? v.toFixed(0) + '%' : v.toFixed(1) + '%';
 const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + (v / 1e3).toFixed(1) + 'K' : '$' + v.toFixed(0);
 /** The supply as a hundred squares: [kind, words, colour, percent] of each part, and the part of each square. */

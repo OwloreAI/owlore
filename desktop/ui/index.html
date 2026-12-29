@@ -32,12 +32,12 @@
   <main>
     <!-- 1 MODEL -->
     <section class="view on" id="v-model">
+      <div class="head" data-sky="app"><div><h1>Choose a model</h1><p>Any Llama, Mistral, Qwen2, Qwen3, Gemma 3 or SmolLM2 model from Hugging Face (safetensors). Everything stays on this computer.</p></div><i data-owl="nali"></i></div>
       <div class="meet" id="meet" hidden><svg id="meetSvg" viewBox="0 0 16 18" width="112" height="126" aria-hidden="true"></svg><div>
         <h2 id="meetH">This is Nali. He can sleep in the corner of your screen.</h2>
         <p id="meetP">Copy the contract of a token on Ink, anywhere on your computer. He wakes up and shows you the wallets behind it.</p>
         <div class="row"><button class="btn hot" id="meetYes">Put him there</button><button class="btn ghost" id="meetNo">Not now</button></div>
         <small id="meetS">He looks for contracts in what you copy, and only the contract leaves this computer, for the public node of the chain.</small></div></div>
-      <div class="head"><div><h1>Choose a model</h1><p>Any Llama, Mistral, Qwen2, Qwen3, Gemma 3 or SmolLM2 model from Hugging Face (safetensors). Everything stays on this computer.</p></div></div>
       <div class="cols w">
         <div>
           <div class="card">
@@ -63,7 +63,7 @@
 
     <!-- 2 TEACH -->
     <section class="view" id="v-teach">
-      <div class="head"><div><h1>Teach it your way</h1><p>Give it your notes, posts, playbooks or chats. Owlore trains a small adapter on top of the model; the model itself never changes.</p></div></div>
+      <div class="head" data-sky="app"><div><h1>Teach it your way</h1><p>Give it your notes, posts, playbooks or chats. Owlore trains a small adapter on top of the model; the model itself never changes.</p></div><i data-owl="barn"></i></div>
       <div class="cols">
         <div>
           <div class="card">
@@ -135,7 +135,7 @@
 
     <!-- BEFORE AND AFTER -->
     <section class="view" id="v-talk">
-      <div class="head"><div><h1>Side by side</h1><p>Same prompt, before and after. The left side is the base model, the right side is yours.</p></div><button class="btn ghost" id="toChat">Back to the chat</button></div>
+      <div class="head" data-sky="app"><div><h1>Side by side</h1><p>Same prompt, before and after. The left side is the base model, the right side is yours.</p></div><button class="btn ghost" id="toChat">Back to the chat</button><i data-owl="plum"></i></div>
       <div class="card">
         <div class="row" id="modeRow" hidden style="margin-bottom:10px;justify-content:space-between"><div class="seg" id="mode" role="group" aria-label="Mode" style="width:260px"><button data-m="chat" aria-pressed="true">Chat</button><button data-m="text" aria-pressed="false">Continue text</button></div><input class="field" id="system" placeholder="System prompt (optional)" aria-label="System prompt" style="max-width:520px"></div>
         <textarea id="prompt" style="min-height:80px" aria-label="Prompt">Once upon a time</textarea>
@@ -152,7 +152,7 @@
 
     <!-- 4 EXPORT -->
     <section class="view" id="v-export">
-      <div class="head"><div><h1>Take it anywhere</h1><p>Your model leaves Owlore in the formats other tools already run.</p></div></div>
+      <div class="head" data-sky="app"><div><h1>Take it anywhere</h1><p>Your model leaves Owlore in the formats other tools already run.</p></div><i data-owl="snowy"></i></div>
       <div class="exp">
         <div class="card"><h2>GGUF file</h2><p>One file for Ollama, LM Studio and llama.cpp, with your adapter merged in. A Modelfile is written next to it.</p><div class="seg" id="xfmt" role="group" aria-label="File size" style="margin-bottom:12px"><button data-q="f16" aria-pressed="false">Full, 16-bit</button><button data-q="q8" aria-pressed="true">Half, 8-bit</button><button data-q="q4" aria-pressed="false">Smallest, 4-bit</button></div><code>ollama create mine -f Modelfile</code><button class="btn" data-x="gguf">Save GGUF…</button></div>
         <div class="card"><h2>LoRA adapter</h2><p>A few megabytes, in the Hugging Face PEFT format. Loads in Owlore, PEFT, vLLM and llama.cpp on top of the same base model.</p><code>adapter_config.json
@@ -164,7 +164,7 @@ config.json · tokenizer.json</code><button class="btn ghost" data-x="merged">Sa
     </section>
     <!-- CHECK A TOKEN -->
     <section class="view" id="v-tokens">
-      <div class="head"><div><h1>Check a token</h1><p>Paste a contract from Ink. Owlore adds up its transfers from the chain itself, then holds the result against your rules.</p></div></div>
+      <div class="head" data-sky="app"><div><h1>Check a token</h1><p>Paste a contract from Ink. Owlore adds up its transfers from the chain itself, then holds the result against your rules.</p></div><i data-owl="moss"></i></div>
       <form class="row" id="tkForm"><input class="field mono" id="tkAdr" placeholder="0x…" spellcheck="false" autocomplete="off" aria-label="The token's contract"><button class="btn hot" id="tkGo">Check it</button></form>
       <p class="msg" id="tkMsg" role="status"></p>
       <div class="cols tk">
@@ -182,7 +182,7 @@ config.json · tokenizer.json</code><button class="btn ghost" data-x="merged">Sa
     </section>
     <!-- TRAIN YOUR EYE -->
     <section class="view" id="v-deck">
-      <div class="head"><div><h1>Train your eye</h1><p>Old tokens, as they stood one hour in. Keep or pass. Owlore learns how you judge, then shows you how each one ended.</p></div></div>
+      <div class="head" data-sky="app"><div><h1>Train your eye</h1><p>Old tokens, as they stood one hour in. Keep or pass. Owlore learns how you judge, then shows you how each one ended.</p></div><i data-owl="honey"></i></div>
       <div class="dkbar" id="dkBar" hidden></div>
       <div class="card dkstart" id="dkStart"><h2>24 tokens, about five minutes</h2><p class="mid">They come from Hookit, from the last six weeks. Owlore reads them from the chain while you swipe, and what you say stays on this computer.</p><div class="row"><button class="btn hot" id="dkGo">Deal the cards</button></div></div>
       <div class="card dkstart" id="dkWait" hidden><p class="mid" id="dkWaitText" role="status"></p></div>
@@ -199,6 +199,7 @@ config.json · tokenizer.json</code><button class="btn ghost" data-x="merged">Sa
 <div id="toast" role="status"></div>
 <script src="card.js"></script>
 <script src="skins.js"></script>
+<script src="sky.js"></script>
 <script src="app.js"></script>
 <script src="chat.js"></script>
 <script src="supply.js"></script>

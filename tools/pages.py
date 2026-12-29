@@ -5,7 +5,7 @@ Between <!--nav--> and <!--/nav-->, <!--head-->, <!--foot-->: the same bar, icon
 site/shared/: scripts and a small model the app uses too."""
 import html, hashlib, pathlib, re, shutil
 R = pathlib.Path(__file__).resolve().parent.parent; S = R / 'site'; read = lambda p: p.read_text('utf8')
-for f in ('skins', 'supply', 'film', 'card'): shutil.copy(R / f'desktop/ui/{f}.js', S / f'shared/{f}.js')
+for f in ('skins', 'supply', 'film', 'card', 'sky'): shutil.copy(R / f'desktop/ui/{f}.js', S / f'shared/{f}.js')
 shutil.copy(S / 'learn/data/trader.txt', S / 'shared/trader.md')   # `owlore serve` hands out no .txt
 shutil.copytree(R / 'desktop/models/base-3m', S / 'models/base-3m', dirs_exist_ok=True)
 # the studio of the app, with a way back to the site
@@ -68,7 +68,7 @@ def head(p, s):
     if p.name == '404.html': return '<base href="/">' + HEAD + '<meta name="robots" content="noindex">\n'   # shown at any address, however deep
     if p.name == 'admin.html': return HEAD + '<meta name="robots" content="noindex">\n'
     t, d = re.search(r'<title>(.*?)</title>', s)[1], re.search(r'name="description" content="([^"]*)"', s)[1]; u = f"{SITE}{at(p.name)}"
-    og = {'og:type': 'website', 'og:site_name': 'Owlore', 'og:title': t, 'og:description': d, 'og:image': f'{SITE}/img/share.png', **({'og:url': u} if SITE else {})}
+    og = {'og:type': 'website', 'og:site_name': 'Owlore', 'og:title': t, 'og:description': d, 'og:image': f'{SITE}/img/share.png?2', **({'og:url': u} if SITE else {})}
     return HEAD + ''.join(f'<meta property="{k}" content="{v}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n' + (f'<link rel="canonical" href="{u}">\n' if SITE else '')
 def stamp(s, base):
     def one(m):
