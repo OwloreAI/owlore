@@ -39,7 +39,6 @@ def foot(page):
     col = lambda t, l: f'<div><p class="eyebrow">{t}</p>{"".join(l)}</div>'; a = lambda u, t: f'<a href="{u}">{t}</a>'; to = lambda k, t, p='': f'<a data-to="{k}"{f""" data-path="{p}" """ if p else ""} hidden>{t}</a>'
     return f'''
   <footer class="foot{'' if page == '/' else ' plain'}">
-    {'<img class="hills" src="img/hills.webp?7" width="2880" height="960" alt="" loading="lazy">' if page == '/' else ''}
     <div class="wrap foot-w" id="works-with"><h2>Built with, and works with</h2>
       <div class="foot-cols">{''.join(f'<div><h3>{t}</h3><ul>' + ''.join(f'<li>{f"""<svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#{k}"/></svg>""" if k else "<i></i>"}<span>{n}</span></li>' for k, n in l) + '</ul></div>' for t, l in WITH)}</div>
       <p class="copy">Names and logos belong to their owners. Owlore is independent, and none of them endorses it.</p></div>

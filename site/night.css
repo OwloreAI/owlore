@@ -1,0 +1,87 @@
+/* The night of the banner over style.css, pages.css and learn.css: loaded last. The scenes are drawn by sky.js. */
+:root {
+  color-scheme: dark;
+  --bg: #0d2620; --ink: #f6f8ee; --muted: #a9beb2; --dark: #f0b45a; --line: #26493e; --pill: #1d4539;
+  --green: #6fcbbc; --green-soft: #1f8f80; --loop: #0a1d1a;
+  --panel: #14342b; --panel-2: #1a4036; --edge: #3d6656; --lit: #ffcd85;
+  --step: polygon(0 5px, 5px 5px, 5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px));
+}
+.sky-c, .owls, #asleep canvas, [data-owl] canvas { image-rendering: pixelated; }
+.sky-c { position: absolute; inset: 0 auto auto 0; z-index: -1; max-width: none; pointer-events: none; }
+[data-sky] { position: relative; isolation: isolate; overflow: hidden; }
+[data-owl] canvas { display: block; width: 48px; height: 54px; }
+
+/* corners cut one square deep, like everything else in the picture */
+.btn, .stage, .pane, .tc, .card, .halves, .scene, .lay-r, .lay-l button, .chat:not(.aw *), .lg-box, .shots img, .code-w, .seg button, .chips button, .ask-chips button, .act-f button, .lg-tabs button, .ca, .ask-pill { border-radius: 0; clip-path: var(--step); }
+:is(.btn, .lay-l button, .seg button, .chips button, .ask-chips button, .act-f button, .lg-tabs button, a.pane, .ask-pill, .tc):focus-visible { clip-path: none; outline-color: var(--lit); }
+:focus-visible { outline-color: var(--lit); }
+
+.btn { font-weight: 500; }
+.btn-dark:hover, .btn-light:hover { background: var(--lit); }
+.btn-light { background: var(--dark); color: #0d2620; }
+.btn-ghost, .btn-ghost-dark, .lg-act .btn-ghost { border: 0; background: rgba(246, 248, 238, .13); color: var(--ink); }
+.btn-ghost:hover, .btn-ghost-dark:hover { background: rgba(246, 248, 238, .24); }
+
+/* bar */
+.nav { background: rgba(13, 38, 32, .92); }
+.nav-link, .nav-ic a { color: #cfdcd2; }
+body:has(#branch) .nav { margin-bottom: -64px; } body:has(#branch) .nav:not(.scrolled) { background: none; backdrop-filter: none; }
+.menu { border-radius: 0; background: var(--panel); } .menu-on::before { background: rgba(4, 14, 12, .7); } .menu .btn-dark { color: var(--bg); }
+
+/* hero: the banner, awake */
+.hero { min-height: max(100vh, 700px); position: relative; isolation: isolate; overflow: hidden; }
+.hero > canvas { position: absolute; left: 0; top: 0; }
+.hero .owls { z-index: 0; } .hero-in { z-index: 1; min-height: 0; pointer-events: none; } .hero-in :is(a, code) { pointer-events: auto; }
+.hero-in { align-items: flex-start; padding-top: 128px; padding-bottom: calc(var(--px, 5px) * 38); }
+.hero h1 { margin-top: 0; font-size: clamp(42px, 9.5vw, 72px); line-height: 1.04; text-wrap: balance; }
+.lead { color: #d9efe9; text-wrap: pretty; } .hero-cmd { border: 0; border-radius: 0; background: rgba(7, 22, 20, .72); color: #cfe3d9; }
+@media (min-width: 1100px) { .hero-in { align-items: center; padding: 64px 48px 12vh; } .hero-copy { max-width: min(600px, calc(100% - var(--px, 8px) * 80)); } .hero h1 { font-size: clamp(52px, 5.4vw, 84px); } }
+
+.runs { padding: 56px 0 24px; } .track span, .strip { color: var(--muted); }
+
+/* one owl for each feature, with his own evening */
+.feature h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.14; text-wrap: balance; } .feature [data-owl] { display: block; margin-bottom: 20px; }
+.stage { background: none; } .stage.photo { background: none; }
+@media (min-width: 1100px) {
+  .feature.side { padding: 64px 0; }
+  .side > .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); column-gap: 56px; align-items: center; } .side .stage { margin: 0; aspect-ratio: 6 / 5; }
+  .side.flip > .wrap { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); } .side.flip .stage { order: -1; }
+}
+.aw { --green: #2f7d3a; border-radius: 0; box-shadow: 0 0 0 4px #0a1d1a; color-scheme: light; } .aw.drag { box-shadow: 0 0 0 4px #0a1d1a, 0 30px 60px -10px rgba(0, 0, 0, .6); }
+
+/* panels */
+.pane, .lay-r, .lay-l button, .chat:not(.aw *), .lg-box, .halves, .ca { border: 0; background: var(--panel); }
+a.pane:hover { background: var(--panel-2); } a.pane[aria-disabled] { background: rgba(20, 52, 43, .5); }
+.halves pre { color: #bfd1c6; } .swipe, .teach-bar, .lg-side { background: var(--panel-2); border-radius: 0; }
+.fld, .adm input, .adm textarea, .ask-box input { background: #0a1d1a; border-color: var(--edge); border-radius: 0; color: var(--ink); }
+.btn[aria-disabled] { color: var(--muted); }
+.lay-l button[aria-pressed=true] code { color: #4a3510; } .lay-l button:not([aria-pressed=true]):hover { background: var(--panel-2); }
+.seg button, .chips button, .ask-chips button, .act-f button, .lg-tabs button, .lg-chip { border: 0; background: var(--pill); } :is(.seg, .chips, .ask-chips, .act-f, .lg-tabs) button:hover { background: #28584a; }
+:is(.seg, .act-f, .lg-tabs) button[aria-pressed=true] { background: var(--dark); color: #0d2620; } .seg button[aria-pressed=true] small { color: #4a3510; }
+.msg, .ask-log .q { border-radius: 0; } .msg.a { background: var(--panel-2); }
+:is(.sec, .pg, .ask) :not(pre) > code, #text code { background: var(--pill); border-radius: 0; } .code, .copy-b, #text pre { background: #071614; border-radius: 0; } .lay-l button code { background: none !important; }
+.cells i { background: var(--green); } .bar, .bar i, .lg-bar, .bars i { border-radius: 0; }
+.stat.bad, .lg-no, .act .k-sell { color: #ff9d85; } .act .k-buy, .act .k-buyback { color: #7fd6a4; } .act .k-burn { color: var(--dark); }
+.shots img { border: 0; }
+.scene { background: none; } .dm-b { border-radius: 0; background: #f6f8ee; color: #0d2620; } .dm-b small { color: #56685e; } .nw { border-radius: 0; }
+.ask-pill { border: 0; background: #2f6656; } .ask-pill:hover { background: #3b7b69; } .ask-box { border-radius: 0; border-color: var(--edge); background: var(--panel); }
+
+/* proof: four cards, four owls */
+.tc, .card { background: var(--panel); color: var(--ink); } .card:hover { background: var(--panel-2); }
+.cards:not(.three) .tc:nth-child(1) { background: #d9a662; color: #24190b; } .cards:not(.three) .tc:nth-child(2) { background: #f1f4f8; color: #17233a; } .cards:not(.three) .tc:nth-child(3) { background: #146558; } .cards:not(.three) .tc:nth-child(4) { background: #663d7e; }
+.cards:not(.three) .tc:not(.open):hover { filter: brightness(1.08); }
+.tc-btn, .play { border-radius: 0; background: rgba(127, 140, 130, .28); color: inherit; }
+
+/* loop: the four take one step each */
+.loop { background: var(--loop); } .step { border: 0; border-radius: 0; clip-path: var(--step); background: var(--pill); padding: 0 24px; height: 60px; } .step::before { display: none; } .step [data-owl] canvas { width: 32px; height: 36px; }
+.steps { gap: 20px; }
+.seals span, .seals.small span { border-radius: 0; clip-path: var(--step); border: 0; background: var(--pill); color: #d9efe9; }
+
+/* the end: everybody asleep on the window */
+.final-in { background: none; } .final .serif { color: #f6f8ee; } .final-copy { padding: 310px 24px 150px; }
+.final-win { max-width: 1212px; margin: 0 auto; } #asleep { position: relative; z-index: 2; width: min(420px, 70%); margin: 0 auto; } #asleep canvas { display: block; width: 100%; height: auto; }
+.win-dark { border: 0; border-radius: 0; box-shadow: 0 0 0 4px #3a2a1c; } .win-dark::after { background: linear-gradient(transparent, #071614); }
+.foot { background: #071614; } .foot .foot-w, .foot .foot-in { padding-top: 72px !important; } .brand-lg { color: #f6f8ee; } .foot-in a:not(.brand):hover { color: var(--lit); }
+
+/* the other pages start under the same sky */
+:is(.pg, .lg)[data-sky] { overflow: clip; } .pg h1, .lg h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.07; } .pg .duo h1 { font-size: clamp(38px, 4.2vw, 56px); }

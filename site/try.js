@@ -72,7 +72,7 @@
     function curve(best) {
       const all = pts.flatMap(p => p.held ? [p.loss, p.held] : [p.loss]).concat(run.base), hi = Math.max(...all), lo = Math.min(...all), X = i => (i / run.steps * 596 + 2).toFixed(1), Y = v => (112 - (v - lo) / (hi - lo || 1) * 104).toFixed(1);
       const line = (f, c, w) => `<polyline fill="none" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke" points="${f}"/>`;
-      $('tCurve').innerHTML = `<line x1="0" x2="600" y1="${Y(run.base)}" y2="${Y(run.base)}" stroke="#a9b49c" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` + line(pts.map(p => `${X(p.step)},${Y(p.loss)}`).join(' '), '#c3cfb5', 1.5) + line([`${X(0)},${Y(run.base)}`, ...pts.filter(p => p.held).map(p => `${X(p.step)},${Y(p.held)}`)].join(' '), '#203b14', 2);
+      $('tCurve').innerHTML = `<line x1="0" x2="600" y1="${Y(run.base)}" y2="${Y(run.base)}" stroke="#a9b49c" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` + line(pts.map(p => `${X(p.step)},${Y(p.loss)}`).join(' '), '#3d6656', 1.5) + line([`${X(0)},${Y(run.base)}`, ...pts.filter(p => p.held).map(p => `${X(p.step)},${Y(p.held)}`)].join(' '), '#f0b45a', 2);
     }
     $('tGo').onclick = async () => {
       lock(true); const kept = text.value, s = SET[model]; forget(); stat('Starting the engine');
