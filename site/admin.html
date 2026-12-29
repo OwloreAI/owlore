@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="pages.css?94cf74dc">
 <meta name="robots" content="noindex">
 <!--/head-->
-<link rel="stylesheet" href="night.css?71aae45f">
+<link rel="stylesheet" href="night.css?6b24df0b">
 </head>
 <body>
 <!--nav-->
@@ -32,19 +32,19 @@
 <!--/nav-->
 <main id="main">
 <section class="pg" data-sky="page"><div class="wrap"><p class="eyebrow">Admin</p><h1>The token</h1><p class="lead">Change the contract, the ticker and the buyback wallets that every page of this site shows.</p>
-<form class="adm" id="adm"><label for="aT">Contract on Ink<input id="aT" autocomplete="off" spellcheck="false" placeholder="0x… (empty: coming soon)"></label><p class="stat" id="aI" role="status"></p>
+<form class="adm" id="adm"><label for="aT">Contract on Robinhood Chain<input id="aT" autocomplete="off" spellcheck="false" placeholder="0x… (empty: coming soon)"></label><p class="stat" id="aI" role="status"></p>
 <label for="aS">Ticker<input id="aS" autocomplete="off" spellcheck="false" maxlength="12" required></label>
 <label for="aW">Buyback wallets, one on each line, five at most<textarea id="aW" rows="2" spellcheck="false" placeholder="0x…"></textarea></label>
 <div id="aOn" hidden><label for="aP">Password<input id="aP" type="password" autocomplete="current-password"></label><button class="btn btn-dark">Save for everybody</button></div>
 <div id="aOff" hidden><p class="fine">This host cannot save changes. Download the file and put it in place of <code>links.js</code>, then upload the site again.</p><button class="btn btn-dark">Download links.js</button></div><p class="stat" id="aM" role="status"></p></form></div></section>
-<section class="sec" id="activity" hidden><div class="wrap"><h2>What happens to it</h2><p class="sub">Read from Ink, and again every 30 seconds.</p><div class="nums act-n"><div><b data-k="burned">–</b><span>burned in all, <i data-k="pct">–</i> of what was made</span></div><div><b data-k="back">–</b><span>bought back since the time below</span></div><div><b data-k="buy">–</b><span>bought since the time below</span></div><div><b data-k="sell">–</b><span>sold since the time below</span></div></div>
+<section class="sec" id="activity" hidden><div class="wrap"><h2>What happens to it</h2><p class="sub">Read from Robinhood Chain, and again every 30 seconds.</p><div class="nums act-n"><div><b data-k="burned">–</b><span>burned in all, <i data-k="pct">–</i> of what was made</span></div><div><b data-k="back">–</b><span>bought back since the time below</span></div><div><b data-k="buy">–</b><span>bought since the time below</span></div><div><b data-k="sell">–</b><span>sold since the time below</span></div></div>
 <div class="act-f" role="group" aria-label="Which transactions"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="Buyback|Buyback and burn" aria-pressed="false">Buybacks</button><button type="button" data-f="Burn|Buyback and burn" aria-pressed="false">Burns</button><button type="button" data-f="Buy" aria-pressed="false">Buys</button><button type="button" data-f="Sell" aria-pressed="false">Sells</button><button type="button" data-f="Transfer" aria-pressed="false">Transfers</button></div>
 <p class="stat" data-say role="status"></p><div class="tb" tabindex="0"><table class="act"><thead><tr><th>Date (UTC)</th><th>What</th><th>Tokens</th><th>Wallet</th><th>Transaction</th></tr></thead><tbody></tbody></table></div><button type="button" class="btn btn-ghost btn-sm" data-more hidden>Read older ones</button></div></section>
 </main>
 <!--foot-->
   <footer class="foot plain">
     <div class="wrap foot-w" id="works-with"><h2>Built with, and works with</h2>
-      <div class="foot-cols"><div><h3>Built with</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#rust"/></svg><span>Rust</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#webassembly"/></svg><span>WebAssembly</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#webgpu"/></svg><span>wgpu and WGSL</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#vulkan"/></svg><span>Vulkan</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#tauri"/></svg><span>Tauri</span></li></ul></div><div><h3>Runs models from</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#meta"/></svg><span>Llama</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#mistralai"/></svg><span>Mistral</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#qwen"/></svg><span>Qwen</span></li><li><i></i><span>Gemma 3</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Hugging Face</span></li></ul></div><div><h3>Runs on</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#nvidia"/></svg><span>NVIDIA</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#amd"/></svg><span>AMD</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#intel"/></svg><span>Intel</span></li><li><i></i><span>Windows</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#apple"/></svg><span>Apple silicon <small>next</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#linux"/></svg><span>Linux <small>next</small></span></li></ul></div><div><h3>Exports to</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#ollama"/></svg><span>Ollama</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#lmstudio"/></svg><span>LM Studio</span></li><li><i></i><span>llama.cpp</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Transformers and PEFT</span></li></ul></div><div><h3>Checked against</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#pytorch"/></svg><span>PyTorch</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Transformers, PEFT, tokenizers</span></li><li><i></i><span>llama.cpp</span></li></ul></div></div>
+      <div class="foot-cols"><div><h3>Built with</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#rust"/></svg><span>Rust</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#webassembly"/></svg><span>WebAssembly</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#webgpu"/></svg><span>wgpu and WGSL</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#vulkan"/></svg><span>Vulkan</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#tauri"/></svg><span>Tauri</span></li></ul></div><div><h3>Runs models from</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#meta"/></svg><span>Llama</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#mistralai"/></svg><span>Mistral</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#qwen"/></svg><span>Qwen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#gemma"/></svg><span>Gemma 3</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Hugging Face</span></li></ul></div><div><h3>Runs on</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#nvidia"/></svg><span>NVIDIA</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#amd"/></svg><span>AMD</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#intel"/></svg><span>Intel</span></li><li><i></i><span>Windows</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#apple"/></svg><span>Apple silicon <small>next</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#linux"/></svg><span>Linux <small>next</small></span></li></ul></div><div><h3>Exports to</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#ollama"/></svg><span>Ollama</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#lmstudio"/></svg><span>LM Studio</span></li><li><i></i><span>llama.cpp</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Transformers and PEFT</span></li></ul></div><div><h3>Checked against</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#pytorch"/></svg><span>PyTorch</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="img/logos.svg#huggingface"/></svg><span>Transformers, PEFT, tokenizers</span></li><li><i></i><span>llama.cpp</span></li></ul></div></div>
       <p class="copy">Names and logos belong to their owners. Owlore is independent, and none of them endorses it.</p></div>
     <div class="wrap foot-in">
       <div class="foot-brand">
@@ -59,11 +59,11 @@
     </div>
   </footer>
   <!--/foot-->
-<script src="links.js?8e52f902"></script>
-<script src="site.js?85adaba7"></script>
+<script src="links.js?a948e6c0"></script>
+<script src="site.js?509fa764"></script>
 <script src="shared/skins.js?c5ba4f92"></script>
-<script src="shared/sky.js?28b16202"></script>
-<script src="chain.js?eafdaf87"></script>
-<script src="admin.js?1385d118"></script>
+<script src="shared/sky.js?e38b646b"></script>
+<script src="chain.js?f3add38b"></script>
+<script src="admin.js?9da7eae7"></script>
 </body>
 </html>

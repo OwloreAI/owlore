@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 const site = new URL('../site/', import.meta.url), file = f => readFileSync(new URL(f, site), 'utf8');
 const Chain = new Function(`const LINKS = {};\n${file('chain.js').replace("'use strict';", '')}\nreturn Chain;`)();
-const POOL = '0x360e68faccca8ca495c1b759fd9eee466db9fb32', ZERO = '0x' + '0'.repeat(40), DEAD = '0x' + 'dead'.padStart(40, '0'), [ANN, BOB, HOOK, ROUTER, SAFE] = ['a', 'b', 'c', 'd', 'e'].map(c => '0x' + c.repeat(40));
+const POOL = '0x8366a39cc670b4001a1121b8f6a443a643e40951', ZERO = '0x' + '0'.repeat(40), DEAD = '0x' + 'dead'.padStart(40, '0'), [ANN, BOB, HOOK, ROUTER, SAFE] = ['a', 'b', 'c', 'd', 'e'].map(c => '0x' + c.repeat(40));
 const pad = a => '0x' + a.slice(2).padStart(64, '0'), tx = (...moves) => moves.map(([f, t, v]) => ({ transactionHash: '0x1', topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', pad(f), pad(t)], data: '0x' + v.toString(16), blockNumber: '0x5', blockTimestamp: '0x5' }));
 const names = (l, safe = []) => Chain.events(l, safe).map(e => `${e.kind} ${e.amount} ${e.by}`);
 assert.deepEqual(names(tx([POOL, ROUTER, 100], [ROUTER, ANN, 98], [ROUTER, HOOK, 2])), [`Buy 100 ${ANN}`]);

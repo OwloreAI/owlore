@@ -56,10 +56,10 @@ function side() {
 const post = () => `https://x.com/intent/post?text=${encodeURIComponent(`I taught a tiny AI to ${SETS[id].did}: ${score(run.after)} of 10 on a test it had never seen. Check it, it trains again in your browser:`)}&url=${encodeURIComponent(link())}`;
 function saveCard() {
   const c = document.createElement('canvas'); c.width = 1200; c.height = 630; const x = c.getContext('2d'), a = score(run.after);
-  x.fillStyle = '#fbfdf6'; x.fillRect(0, 0, 1200, 630); x.fillStyle = '#0a1d08'; x.font = '400 54px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(`I taught a tiny AI to ${SETS[id].did}`, 72, 130);
-  x.font = '400 220px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(String(a), 64, 400); const wide = x.measureText(String(a)).width; x.fillStyle = '#6b7860'; x.font = '400 44px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText('of 10 on a test it had never seen', 90 + wide, 400);
-  x.font = '400 28px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(`${deck().length} answers, 30 steps, in a browser tab`, 72, 540); x.fillStyle = '#203b14'; x.font = '500 34px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText('Owlore', 1040, 540);
-  const m = Math.max(...run.moved, 1e-9); x.fillStyle = '#2f7d3a'; run.moved.forEach((v, i) => { x.globalAlpha = .08 + .92 * v / m; x.fillRect(840 + i % 16 * 18, 190 + (i >> 4) * 18, 15, 15); }); x.globalAlpha = 1;
+  x.fillStyle = '#0a1d1a'; x.fillRect(0, 0, 1200, 630); x.fillStyle = '#f6f8ee'; x.font = '400 54px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(`I taught a tiny AI to ${SETS[id].did}`, 72, 130);
+  x.font = '400 220px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(String(a), 64, 400); const wide = x.measureText(String(a)).width; x.fillStyle = '#a9beb2'; x.font = '400 44px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText('of 10 on a test it had never seen', 90 + wide, 400);
+  x.font = '400 28px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText(`${deck().length} answers, 30 steps, in a browser tab`, 72, 540); x.fillStyle = '#f0b45a'; x.font = '500 34px "Libre Franklin", "Segoe UI", sans-serif'; x.fillText('Owlore', 1040, 540);
+  const m = Math.max(...run.moved, 1e-9); x.fillStyle = '#6fcbbc'; run.moved.forEach((v, i) => { x.globalAlpha = .08 + .92 * v / m; x.fillRect(840 + i % 16 * 18, 190 + (i >> 4) * 18, 15, 15); }); x.globalAlpha = 1;
   c.toBlob(b => { const l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = `owlore-${id}-${a}-of-10.png`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1e4); });
 }
 if ($('game')) {

@@ -4,9 +4,9 @@
 const LINKS = {
   github: 'https://github.com/OwloreAI/owlore',
   x: 'https://x.com/OwloreAI',
-  token: '',       // the contract on Ink, once it exists
+  token: '',       // the contract on Robinhood Chain, once it exists
   ticker: 'OWLORE',
   treasury: [],    // wallets that buy the token back: what they buy is shown as a buyback
-  explorer: 'https://explorer.inkonchain.com',
-  rpc: 'https://ink-rpc.publicnode.com',
+  explorer: 'https://robinhoodchain.blockscout.com',
+  rpc: 'https://rpc.mainnet.chain.robinhood.com',
 };

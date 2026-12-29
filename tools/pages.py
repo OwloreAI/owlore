@@ -9,7 +9,7 @@ for f in ('skins', 'supply', 'film', 'card', 'sky'): shutil.copy(R / f'desktop/u
 shutil.copy(S / 'learn/data/trader.txt', S / 'shared/trader.md')   # `owlore serve` hands out no .txt
 shutil.copytree(R / 'desktop/models/base-3m', S / 'models/base-3m', dirs_exist_ok=True)
 # the studio of the app, with a way back to the site
-p = S / '3d/index.html'; p.write_text(read(p).replace('class="logo" href="#"', 'class="logo" href="/" title="Back to the site"'), 'utf8', newline='\n')
+p = S / '3d/index.html'; p.write_text(read(p).replace('class="logo" href="#"', 'class="logo" href="/" title="Back to the site"'), 'utf8', newline='\n')   # its link preview is added below
 SITE = 'https://owlore.xyz'   # the address once there is a domain, such as 'https://owlore.xyz': link previews and the sitemap need it
 APP = 'download/Owlore-windows-x64.zip'
 NAV = [('/engine', 'Engine'), ('/teach', 'Teach Me'), ('/3d/', '3D'), ('/try', 'Try it'), ('/learn', 'Learn'), ('/roadmap', 'Roadmap'), ('/community', 'Community'), ('/token', 'Token')]
@@ -31,7 +31,7 @@ def nav(page):
 </header>
 '''
 WITH = [('Built with', [('rust', 'Rust'), ('webassembly', 'WebAssembly'), ('webgpu', 'wgpu and WGSL'), ('vulkan', 'Vulkan'), ('tauri', 'Tauri')]),
-  ('Runs models from', [('meta', 'Llama'), ('mistralai', 'Mistral'), ('qwen', 'Qwen'), ('', 'Gemma 3'), ('huggingface', 'Hugging Face')]),
+  ('Runs models from', [('meta', 'Llama'), ('mistralai', 'Mistral'), ('qwen', 'Qwen'), ('gemma', 'Gemma 3'), ('huggingface', 'Hugging Face')]),
   ('Runs on', [('nvidia', 'NVIDIA'), ('amd', 'AMD'), ('intel', 'Intel'), ('', 'Windows'), ('apple', 'Apple silicon <small>next</small>'), ('linux', 'Linux <small>next</small>')]),
   ('Exports to', [('ollama', 'Ollama'), ('lmstudio', 'LM Studio'), ('', 'llama.cpp'), ('huggingface', 'Transformers and PEFT')]),
   ('Checked against', [('pytorch', 'PyTorch'), ('huggingface', 'Transformers, PEFT, tokenizers'), ('', 'llama.cpp')])]
@@ -68,8 +68,10 @@ def head(p, s):
     if p.name == '404.html': return '<base href="/">' + HEAD + '<meta name="robots" content="noindex">\n'   # shown at any address, however deep
     if p.name == 'admin.html': return HEAD + '<meta name="robots" content="noindex">\n'
     t, d = re.search(r'<title>(.*?)</title>', s)[1], re.search(r'name="description" content="([^"]*)"', s)[1]; u = f"{SITE}{at(p.name)}"
+    return HEAD + preview(t, d, u)
+def preview(t, d, u):
     og = {'og:type': 'website', 'og:site_name': 'Owlore', 'og:title': t, 'og:description': d, 'og:image': f'{SITE}/img/share.png?2', **({'og:url': u} if SITE else {})}
-    return HEAD + ''.join(f'<meta property="{k}" content="{v}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n' + (f'<link rel="canonical" href="{u}">\n' if SITE else '')
+    return ''.join(f'<meta property="{k}" content="{v}">\n' for k, v in og.items()) + '<meta name="twitter:card" content="summary_large_image">\n' + (f'<link rel="canonical" href="{u}">\n' if SITE else '')
 def stamp(s, base):
     def one(m):
         f = base / m[1]; return f'{m[1]}?{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}' if f.is_file() else m[0]
@@ -87,6 +89,8 @@ for p in sorted(S.glob('*.html')):
         b = f.read_bytes(); s = re.sub(rf'(data-size="{re.escape(m)}">)[^<]*', rf'\g<1>{len(b) / 1e6:.0f} MB', s); s = re.sub(rf'(data-sha="{re.escape(m)}">)[^<]*', rf'\g<1>{hashlib.sha256(b).hexdigest()}', s)
     write(p, stamp(s, S))
     for u in re.findall(r'(?:href|src)="/?([^"#:?]+)', s): u = u.lstrip('/'); assert not u.endswith('.html') and any((S / f).is_file() for f in (u, u + '.html', u + 'index.html')) or u.startswith(('data', 'http', 'mailto', 'download/')), f'{p.name} points at {u}, which is not there'
+p = S / '3d/index.html'; s = re.sub(r'<meta property="og:type".*?<style>', '<style>', read(p), flags=re.S)
+write(p, s.replace('<style>', preview('Owlore 3D', re.search(r'name="description" content="([^"]*)"', s)[1], f'{SITE}/3d/') + '<style>', 1))
 names = [p.name for p in sorted(S.glob('*.html')) if p.name not in ('404.html', 'admin.html')] + ['3d/index.html']
 (S / 'robots.txt').write_text('User-agent: *\nAllow: /\n' + (f'Sitemap: {SITE}/sitemap.xml\n' if SITE else ''), 'utf8', newline='\n')
 if SITE: (S / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f"<url><loc>{SITE}{at(n)}</loc></url>\n" for n in names) + '</urlset>\n', 'utf8', newline='\n')
